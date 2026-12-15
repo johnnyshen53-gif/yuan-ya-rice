@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原鴨有機米｜宜蘭三星 稻鴨共生有機米</title>
+<link rel="icon" type="image/png" href="assets/logos/favicon.png">
+<meta name="description" content="原鴨有機米來自宜蘭三星行健有機村，18 公頃全數有機驗證，稻鴨共生、一年一作。線上訂購有機米、預約碾米館參訪、DIY 課程與菜園認養。">
+<meta property="og:title" content="原鴨有機米｜宜蘭三星 稻鴨共生有機米">
+<meta property="og:description" content="找回老祖宗的智慧，應節而耕，稻鴨合作。18 公頃全數有機驗證，線上訂購有機米、預約碾米館參訪、DIY 體驗與菜園認養。">
+<meta property="og:image" content="https://johnnyshen53-gif.github.io/yuan-ya-rice/assets/field-wide.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f0e3;
+  --paper:#fffaf1;
+  --soil:#4a3424;
+  --soil-soft:#7a5f49;
+  --leaf:#5f8a35;
+  --leaf-deep:#3f6224;
+  --wheat:#e2ae47;
+  --sunset:#e27556;
+  --line:rgba(74,52,36,.14);
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--soil);font-family:var(--sans);line-height:1.75;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px clamp(16px,4vw,40px);transition:background .4s,box-shadow .4s,color .4s;color:#fff}
+.nav.solid{background:rgba(247,240,227,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--soil);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:1.2rem;text-decoration:none;letter-spacing:.08em;white-space:nowrap}
+.brand svg{width:30px;height:30px}
+.brand-mark{height:38px;width:auto;padding:4px 7px;border-radius:11px;background:rgba(255,250,241,.94);box-shadow:0 2px 10px rgba(0,0,0,.18);transition:background .35s,box-shadow .35s,padding .35s}
+.nav.solid .brand-mark{background:transparent;box-shadow:none;padding:0;height:36px}
+.nav ul{display:flex;gap:clamp(12px,2.4vw,28px);list-style:none;font-size:.95rem}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1}
+.nav .actions{display:flex;gap:8px}
+.cta-mini{padding:8px 16px;border-radius:999px;background:var(--wheat);color:var(--soil);font-weight:700;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.cta-mini.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+@media (max-width:860px){.nav ul{display:none}}
+@media (max-width:420px){.cta-mini.ghost{display:none}}
+
+/* ---------- Dawn hero ---------- */
+#dawn{position:relative;height:260vh;--p:0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(180deg,var(--sky-top,#1e2347) 0%,var(--sky-bot,#3a3560) 100%)}
+.layer{position:absolute;left:0;right:0;bottom:0;width:100%;will-change:transform}
+.layer svg{width:100%;height:auto}
+.stars{position:absolute;inset:0;opacity:calc(1 - var(--p) * 2.2)}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+.sun{position:absolute;left:62%;top:0;width:clamp(90px,12vw,170px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#fff6d6 0%,#ffd77a 45%,#f6a95c 100%);
+  box-shadow:0 0 80px 30px rgba(255,200,120,calc(.25 + var(--p)*.35));
+  transform:translateY(calc(62vh - var(--p) * 52vh))}
+.cloud{position:absolute;opacity:calc(.35 + var(--p)*.6)}
+.cloud svg{width:100%;height:auto}
+.c1{width:clamp(140px,20vw,280px);top:16%;left:6%;transform:translateX(calc(var(--p) * 8vw))}
+.c2{width:clamp(110px,15vw,210px);top:28%;left:72%;transform:translateX(calc(var(--p) * -6vw))}
+.c3{width:clamp(90px,11vw,160px);top:9%;left:40%;transform:translateX(calc(var(--p) * 4vw))}
+.l-far{transform:translateY(calc(var(--p) * -3vh));filter:brightness(calc(.45 + var(--p)*.55)) saturate(calc(.5 + var(--p)*.5))}
+.l-mid{transform:translateY(calc(var(--p) * -7vh));filter:brightness(calc(.4 + var(--p)*.6)) saturate(calc(.5 + var(--p)*.5))}
+.l-near{transform:translateY(calc(var(--p) * -12vh)) scale(calc(1 + var(--p)*.04));transform-origin:50% 100%;filter:brightness(calc(.35 + var(--p)*.65)) saturate(calc(.5 + var(--p)*.5))}
+.l-near::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:20vh;background:#5f8a35}
+@media (max-aspect-ratio:1/1){
+  .l-far svg{height:56vh}
+  .l-mid svg{height:50vh}
+  .l-near svg{height:28vh}
+  .sun{left:58%}
+}
+.mist{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(255,240,220,calc(.55 - var(--p)*.5)),transparent);pointer-events:none}
+
+.hero-copy{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;padding:0 16px;
+  opacity:calc(min(1, var(--p) * 4) - max(0, (var(--p) - .78) * 5));
+  transform:translateY(calc(16px - min(1, var(--p) * 4) * 16px - var(--p) * 6vh));text-shadow:0 2px 24px rgba(30,25,50,.35)}
+.eyebrow{font-size:.85rem;letter-spacing:.4em;opacity:.9;margin-bottom:10px}
+.hero-copy h1{font-family:var(--serif);font-weight:900;font-size:clamp(3rem,11vw,8rem);line-height:1.05;letter-spacing:.12em;margin-right:-.12em}
+.hero-copy p{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.5rem);margin-top:16px;letter-spacing:.12em}
+.intro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;padding:0 16px;
+  opacity:calc(1 - var(--p) * 6);pointer-events:none}
+.intro .time{font-family:var(--serif);font-size:clamp(2.4rem,7vw,4.5rem);font-weight:700;letter-spacing:.1em}
+.intro small{display:block;margin-top:8px;letter-spacing:.3em;opacity:.85}
+.scroll-hint{position:absolute;left:50%;bottom:28px;translate:-50% 0;color:#fff;font-size:.8rem;letter-spacing:.3em;text-align:center;opacity:calc(1 - var(--p)*5)}
+.scroll-hint::after{content:"";display:block;width:1px;height:42px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.clock{position:absolute;right:clamp(16px,4vw,40px);bottom:28px;color:#fff;font-family:var(--serif);font-size:.95rem;letter-spacing:.15em;opacity:.9}
+
+/* ---------- Section heads ---------- */
+.sec-head{text-align:center;max-width:640px;margin:0 auto clamp(40px,6vw,72px)}
+.kicker{display:inline-block;font-size:.8rem;letter-spacing:.35em;color:var(--leaf);font-weight:700;margin-bottom:12px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.3;letter-spacing:.06em}
+.sec-head p{margin-top:14px;color:var(--soil-soft)}
+
+/* ---------- Story ---------- */
+.story{padding:clamp(80px,12vw,150px) 0 clamp(40px,6vw,80px);background:var(--cream)}
+.story-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.story h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.4;letter-spacing:.05em}
+.story p{margin-top:18px;color:var(--soil-soft);font-size:1.05rem}
+.stats{display:flex;gap:clamp(20px,4vw,44px);margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--serif);font-size:2rem;color:var(--leaf-deep);line-height:1.1}
+.stats span{font-size:.85rem;color:var(--soil-soft)}
+.story-art{border-radius:50% 50% var(--radius) var(--radius);overflow:hidden;background:#cfe3b4;aspect-ratio:4/5;max-width:440px;justify-self:center;width:100%}
+.story-art svg{width:100%;height:100%}
+@media (max-width:760px){.story-grid{grid-template-columns:1fr}.story-art{max-width:320px}}
+
+/* ---------- Journey (sticky) ---------- */
+#journey{position:relative;height:440vh}
+.season-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--s-bg,#e2efe0);transition:background .9s ease}
+.season-stage[data-season="0"]{--s-bg:#dfeee6;--s-ac:#3f8f6a;--s-ink:#1f4a37}
+.season-stage[data-season="1"]{--s-bg:#e4efcc;--s-ac:#5f8a35;--s-ink:#33501a}
+.season-stage[data-season="2"]{--s-bg:#f7e1a6;--s-ac:#c48a14;--s-ink:#5e3f08}
+.season-stage[data-season="3"]{--s-bg:#efe4d4;--s-ac:#9a5d33;--s-ink:#4a2c18}
+.season-top{position:absolute;top:clamp(70px,11vh,110px);left:0;right:0;text-align:center;z-index:3;padding:0 16px}
+.season-top .kicker{color:var(--s-ink);margin-bottom:8px}
+.season-tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.season-tabs button{border:0;background:transparent;font-family:var(--serif);font-size:1rem;color:var(--s-ink);
+  padding:6px 14px;border-radius:999px;cursor:pointer;opacity:.55;transition:all .4s}
+.season-tabs button.on{background:var(--s-ac);color:#fff;opacity:1}
+.season-panel{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,5vw,70px);
+  padding:clamp(160px,23vh,210px) clamp(16px,6vw,90px) 60px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.season-panel.on{opacity:1;visibility:visible}
+.season-art{justify-self:end;width:min(100%,460px);aspect-ratio:1;transform:scale(.9) rotate(-4deg);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.season-panel.on .season-art{transform:scale(1) rotate(0)}
+.season-copy{color:var(--s-ink);max-width:460px;transform:translateY(24px);transition:transform .9s cubic-bezier(.2,.7,.2,1) .1s}
+.season-panel.on .season-copy{transform:none}
+.season-copy .step{font-family:var(--serif);font-size:1rem;letter-spacing:.3em;opacity:.7}
+.season-copy .big{font-family:var(--serif);font-weight:900;font-size:clamp(3rem,8vw,5.6rem);line-height:1.05;color:var(--s-ac);letter-spacing:.06em}
+.season-copy .months{font-size:.9rem;letter-spacing:.2em;margin:10px 0 16px;opacity:.75}
+.season-copy h3{font-family:var(--serif);font-size:clamp(1.3rem,2.8vw,1.85rem);line-height:1.45}
+.season-copy p{margin-top:10px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.65);font-size:.9rem;border:1px solid rgba(0,0,0,.06)}
+.season-bar{position:absolute;left:50%;bottom:26px;translate:-50% 0;width:min(240px,60vw);height:3px;border-radius:3px;background:rgba(0,0,0,.1);overflow:hidden}
+.season-bar i{display:block;height:100%;width:calc(var(--sp,0) * 100%);background:var(--s-ac)}
+@media (max-width:760px){
+  .season-panel{grid-template-columns:1fr;align-content:center;text-align:center;padding:160px 20px 60px;gap:8px}
+  .season-art{justify-self:center;width:min(52vw,230px)}
+  .season-copy{margin:0 auto}
+  .season-copy p{font-size:.95rem}
+  .chips{justify-content:center}
+}
+@media (max-width:760px) and (max-height:700px){.season-copy p{display:none}}
+
+/* ---------- DIY ---------- */
+.activities{padding:clamp(90px,12vw,150px) 0;background:var(--paper)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border-radius:var(--radius);padding:26px 22px 22px;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(74,52,36,.35)}
+.card .icon{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px}
+.card .icon svg{width:46px;height:46px}
+.card h3{font-family:var(--serif);font-size:1.3rem}
+.card p{font-size:.95rem;color:var(--soil-soft);margin-top:6px;flex:1}
+.card dl{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.88rem}
+.card dt{color:var(--soil-soft)}
+.card dd{font-weight:500}
+.card .book{margin-top:16px;border:1.5px solid var(--soil);background:transparent;color:var(--soil);border-radius:999px;padding:9px 12px;font-weight:700;cursor:pointer;transition:all .25s}
+.card .book:hover{background:var(--soil);color:#fff}
+.tour-strip{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;
+  background:#eef3e2;border-radius:var(--radius);padding:20px 26px}
+.tour-strip b{font-family:var(--serif);font-size:1.2rem}
+.tour-strip p{color:var(--soil-soft);font-size:.95rem}
+.note{text-align:center;font-size:.82rem;color:var(--soil-soft);margin-top:24px}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* ---------- Shop ---------- */
+.shop{padding:clamp(90px,12vw,150px) 0;background:var(--cream)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.product:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(74,52,36,.35)}
+.product .pic{aspect-ratio:1;display:grid;place-items:center;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.product .pic img{width:100%;height:100%;object-fit:contain;padding:12px;transition:transform .45s ease}
+.product .pic.full img{object-fit:cover;padding:0}
+.product:hover .pic img{transform:scale(1.04)}
+.product .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.product .badge{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--leaf-deep);background:#e8f0d9;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.product h3{font-family:var(--serif);font-size:1.2rem}
+.product p{font-size:.9rem;color:var(--soil-soft);margin-top:4px;flex:1}
+.product .buy{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px}
+.product .price{font-family:var(--serif);font-size:1.15rem;font-weight:700}
+.product .price small{font-family:var(--sans);font-size:.78rem;font-weight:400;color:var(--soil-soft)}
+.order-btn{border:0;background:var(--leaf);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .25s}
+.order-btn:hover{background:var(--leaf-deep)}
+.sub{margin-top:28px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;
+  background:var(--soil);color:#fff;border-radius:var(--radius);padding:clamp(22px,3vw,34px) clamp(22px,4vw,44px)}
+.sub svg{width:72px;height:72px}
+.sub h3{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem)}
+.sub p{opacity:.8;font-size:.95rem}
+.sub .order-btn{background:var(--wheat);color:var(--soil);padding:12px 22px}
+.trust{display:flex;justify-content:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap;margin-top:34px;font-size:.9rem;color:var(--soil-soft)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:22px;height:22px}
+@media (max-width:1000px){.products{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.sub{grid-template-columns:1fr;text-align:center}.sub svg{margin:0 auto}}
+@media (max-width:480px){
+  .products{gap:12px}
+  .product .body{padding:14px 14px 16px}
+  .product h3{font-size:1.05rem}
+  .product p{font-size:.82rem}
+  .product .buy{flex-direction:column;align-items:stretch}
+  .product .price{font-size:1rem}
+}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cards .reveal:nth-child(2),.products .reveal:nth-child(2){transition-delay:.08s}
+.cards .reveal:nth-child(3),.products .reveal:nth-child(3){transition-delay:.16s}
+.cards .reveal:nth-child(4),.products .reveal:nth-child(4){transition-delay:.24s}
+
+/* ---------- Dusk / Visit ---------- */
+.visit{position:relative;color:#fff;padding:clamp(110px,14vw,180px) 0 0;overflow:hidden;
+  background:linear-gradient(180deg,#f2b37b 0%,#e27556 28%,#9c4a5e 60%,#3c2f52 100%)}
+.dusk-sun{position:absolute;left:50%;top:clamp(120px,18vw,220px);translate:-50% 0;width:clamp(160px,26vw,320px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#ffe2a8,#ffb36b 60%,#f48a58);opacity:.55;filter:blur(1px)}
+.visit .wrap{position:relative;z-index:2}
+.visit .sec-head .kicker{color:#ffe3b8}
+.visit .sec-head p{color:rgba(255,255,255,.85)}
+.visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+.panel{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:clamp(22px,3vw,32px);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.info-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.info-row:last-of-type{border-bottom:0}
+.info-row svg{flex:none;width:24px;height:24px;margin-top:3px}
+.info-row h4{font-family:var(--serif);font-size:1.05rem}
+.info-row p{font-size:.94rem;opacity:.88}
+.map{margin-top:18px;border-radius:16px;overflow:hidden;background:#f4e6cf}
+.ftabs{display:flex;gap:6px;background:rgba(0,0,0,.18);padding:5px;border-radius:999px;margin-bottom:22px}
+.ftabs button{flex:1;border:0;background:transparent;color:#fff;padding:10px 12px;border-radius:999px;font-weight:700;cursor:pointer;opacity:.75;transition:all .3s}
+.ftabs button.on{background:#fff;color:var(--soil);opacity:1}
+.fpane{display:none}.fpane.on{display:block}
+.fpane > p{font-size:.92rem;opacity:.85;margin-bottom:18px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:.88rem;opacity:.9}
+.field input,.field select{font:inherit;font-size:1rem;color:var(--soil);background:rgba(255,255,255,.94);border:0;border-radius:12px;padding:12px 14px;width:100%}
+.field input:focus,.field select:focus{outline:3px solid var(--wheat);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radios{display:flex;gap:16px;flex-wrap:wrap;font-size:.95rem}
+.radios label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.radios input{accent-color:var(--wheat);width:18px;height:18px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.2);margin-top:4px}
+.total b{font-family:var(--serif);font-size:1.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:15px 22px;border:0;border-radius:999px;
+  background:var(--wheat);color:var(--soil);font-weight:700;font-size:1.05rem;letter-spacing:.1em;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(0,0,0,.45)}
+.thanks{display:none;text-align:center;padding:30px 0}
+.thanks svg{width:64px;height:64px;margin:0 auto 12px}
+.thanks h3{font-family:var(--serif);font-size:1.4rem}
+.form.done .thanks{display:block}.form.done .fbody{display:none}
+[hidden]{display:none!important}
+@media (max-width:860px){.visit-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.dusk-hills{position:relative;margin-top:clamp(60px,9vw,110px);line-height:0}
+.dusk-hills svg{width:100%;height:auto}
+.visit .night-stars{position:absolute;inset:auto 0 0 0;height:45%;pointer-events:none}
+.visit .night-stars i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 3.4s ease-in-out infinite}
+
+footer{background:#2a2238;color:rgba(255,255,255,.7);padding:34px 16px 44px;font-size:.88rem;text-align:center}
+footer .brand{justify-content:center;color:#fff;margin-bottom:10px}
+footer .footer-logo{display:inline-block;background:var(--paper);border-radius:18px;padding:10px 16px;margin:0 auto 14px;box-shadow:0 8px 24px -12px rgba(0,0,0,.45)}
+footer .footer-logo img{height:68px;width:auto;margin:0 auto}
+
+
+/* ---------- Photos ---------- */
+.story-art.photo{margin:0;background:#cfe3b4}
+.story-art.photo img{width:100%;height:100%;object-fit:cover}
+.story p + p{margin-top:10px}
+.band{position:relative;height:min(90vh,760px);overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+.band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;transform:translateY(calc(var(--bp,0.5) * -8% + 4%));will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,40,20,.15),rgba(30,40,20,.45))}
+.band-copy{position:relative;z-index:1;padding:0 16px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.band-quote{font-family:var(--serif);font-weight:900;font-size:clamp(2.2rem,6.5vw,4.6rem);line-height:1.25;letter-spacing:.08em}
+.band-sub{margin-top:18px;font-family:var(--serif);font-size:clamp(1rem,2.2vw,1.3rem);letter-spacing:.2em;opacity:.95}
+.season-art.photo{border-radius:50% 50% 28px 28px;overflow:hidden;aspect-ratio:4/5;width:min(100%,420px);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.season-art.photo img,.season-art.photo video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.season-art.photo{width:min(48vw,210px)}}
+.season-copy .big{font-size:clamp(2.6rem,7vw,5rem)}
+
+/* ---------- Garden ---------- */
+.garden{margin-top:clamp(50px,7vw,80px);display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius);overflow:hidden;background:#eef3e2}
+.garden img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.garden-copy{padding:clamp(24px,4vw,44px)}
+.garden-copy h3{font-family:var(--serif);font-size:clamp(1.4rem,2.8vw,1.9rem);line-height:1.4}
+.garden-copy p{margin-top:10px;color:var(--soil-soft)}
+.garden-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px}
+.garden-facts div{background:#fff;border-radius:14px;padding:10px 14px}
+.garden-facts dt{font-size:.8rem;color:var(--soil-soft)}
+.garden-facts dd{font-weight:700}
+@media (max-width:760px){.garden{grid-template-columns:1fr}}
+
+/* ---------- Shop extras ---------- */
+.bt{font-family:var(--serif);font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}
+.product .price s{font-family:var(--sans);font-size:.8rem;font-weight:400;color:#a8927e}
+.product .price .alt{font-size:.85rem;font-weight:500;color:var(--soil-soft)}
+.product .badge.hot{background:#fbe1d8;color:#b2452e}
+.product .buy{align-items:flex-end}
+.boxhint{font-size:.85rem;margin:-6px 0 12px;color:#ffe3b8;min-height:1em}
+.flabel{font-size:.88rem;opacity:.9}
+
+/* ---------- Visit extras ---------- */
+.visit-photo{margin:0 0 6px;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.visit-photo img{width:100%;height:100%;object-fit:cover}
+.info-row a{color:#fff}
+.info-row .link{display:inline-block;margin-top:4px;font-size:.9rem;color:#ffe3b8;text-decoration:none;font-weight:700}
+.socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.socials a{font-size:.85rem;font-weight:700;text-decoration:none;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.socials a:hover{background:rgba(255,255,255,.3)}
+footer p + p{margin-top:4px;opacity:.7}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="原鴨有機米 回到頂端">
+    <img class="brand-mark" src="assets/logos/logo-yuanya-mark.png" alt="原鴨米商標">
+    原鴨米
+  </a>
+  <ul>
+    <li><a href="#story">品牌故事</a></li>
+    <li><a href="#journey">米的旅程</a></li>
+    <li><a href="#diy">DIY 課程</a></li>
+    <li><a href="#shop">有機米選購</a></li>
+    <li><a href="#visit">參觀資訊</a></li>
+  </ul>
+  <div class="actions">
+    <a class="cta-mini ghost" href="#shop">買米</a>
+    <a class="cta-mini" href="#book" data-open="diy">預約參訪</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= DAWN ================= -->
+<section id="dawn" aria-label="清晨">
+  <div class="stage">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="sun" aria-hidden="true"></div>
+
+    <div class="cloud c1" aria-hidden="true"><svg viewBox="0 0 200 70"><path d="M20 60c-14 0-18-20-2-24 0-16 22-24 34-12 6-18 38-20 44 2 14-8 34 0 32 16 18 0 22 18 8 18z" fill="#fff"/></svg></div>
+    <div class="cloud c2" aria-hidden="true"><svg viewBox="0 0 200 70"><path d="M20 60c-14 0-18-20-2-24 0-16 22-24 34-12 6-18 38-20 44 2 14-8 34 0 32 16 18 0 22 18 8 18z" fill="#fff"/></svg></div>
+    <div class="cloud c3" aria-hidden="true"><svg viewBox="0 0 200 70"><path d="M20 60c-14 0-18-20-2-24 0-16 22-24 34-12 6-18 38-20 44 2 14-8 34 0 32 16 18 0 22 18 8 18z" fill="#fff"/></svg></div>
+
+    <!-- far mountains -->
+    <div class="layer l-far" aria-hidden="true">
+      <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 300 L120 210 L230 270 L380 150 L520 260 L640 190 L790 280 L930 130 L1080 250 L1200 190 L1330 260 L1440 200 V520 H0Z" fill="#7f9bb8"/>
+        <path d="M0 360 L160 280 L300 340 L460 250 L610 330 L760 270 L900 340 L1060 260 L1220 330 L1440 270 V520 H0Z" fill="#6f8fa0"/>
+      </svg>
+    </div>
+    <!-- mid: paddies + rice mill -->
+    <div class="layer l-mid" aria-hidden="true">
+      <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 380 C200 300 360 330 520 360 C700 395 820 300 1000 310 C1180 320 1300 360 1440 340 V520 H0Z" fill="#8db35a"/>
+        <g fill="none" stroke="#a7c97a" stroke-width="5" stroke-linecap="round" opacity=".9">
+          <path d="M40 420 C200 385 340 392 500 412"/><path d="M60 452 C220 418 360 426 540 448"/>
+          <path d="M860 372 C1000 348 1120 352 1280 374"/><path d="M840 402 C1000 378 1140 382 1320 408"/>
+        </g>
+        <g fill="#56813a"><circle cx="560" cy="352" r="26"/><circle cx="592" cy="344" r="32"/><circle cx="1200" cy="318" r="22"/></g>
+        <g fill="#6b4a30"><rect x="572" y="368" width="8" height="30"/><rect x="1196" y="332" width="6" height="22"/></g>
+        <!-- rice mill / factory -->
+        <g transform="translate(700 236)">
+          <rect x="0" y="54" width="170" height="96" fill="#efe3cc"/>
+          <path d="M-8 58 L85 10 L178 58Z" fill="#9a5d33"/>
+          <rect x="120" y="-6" width="34" height="80" fill="#d9cbb0"/><path d="M116 -6 L137 -24 L158 -6Z" fill="#9a5d33"/>
+          <g fill="#ffd77a"><rect x="18" y="78" width="26" height="20"/><rect x="58" y="78" width="26" height="20"/><rect x="128" y="14" width="18" height="16"/></g>
+          <rect x="98" y="96" width="34" height="54" fill="#9a5d33"/>
+          <text x="58" y="138" text-anchor="middle" font-size="18" font-family="serif" font-weight="700" fill="#9a5d33">原鴨米</text>
+        </g>
+        <!-- windmill -->
+        <g transform="translate(330 250)">
+          <path d="M-8 120 L-3 20 H3 L8 120Z" fill="#efe3cc"/>
+          <g id="blades" style="transform-origin:0 20px">
+            <g fill="#efe3cc"><rect x="-3" y="-30" width="6" height="50" rx="2"/><rect x="-3" y="20" width="6" height="50" rx="2"/><rect x="-28" y="17" width="56" height="6" rx="2"/></g>
+          </g>
+          <circle cx="0" cy="20" r="5" fill="#9a5d33"/>
+        </g>
+      </svg>
+    </div>
+    <!-- near: rice paddy with water -->
+    <div class="layer l-near" aria-hidden="true">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 140 C260 90 520 110 760 130 C1000 150 1220 100 1440 120 V360 H0Z" fill="#5f8a35"/>
+        <path d="M0 200 C300 170 600 185 900 195 C1100 200 1300 180 1440 185 V230 C1200 225 1000 240 720 236 C420 232 200 240 0 250Z" fill="#9cc7d6" opacity=".55"/>
+        <g stroke="#4f7a2a" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9">
+          <path d="M-40 360 L520 150"/><path d="M160 360 L620 150"/><path d="M380 360 L720 150"/>
+          <path d="M620 360 L820 150"/><path d="M880 360 L920 150"/><path d="M1120 360 L1020 150"/><path d="M1360 360 L1120 150"/>
+        </g>
+        <!-- scarecrow -->
+        <g transform="translate(1240 140)">
+          <path d="M0 0 V110" stroke="#7a5f49" stroke-width="6"/><path d="M-40 34 H40" stroke="#7a5f49" stroke-width="6"/>
+          <circle cy="12" r="14" fill="#f2d7a6"/><path d="M-26 2 Q0 -26 26 2Z" fill="#e2ae47"/><ellipse cy="2" rx="32" ry="5" fill="#e2ae47"/>
+          <path d="M-26 30 H26 L20 76 H-20Z" fill="#c4553c"/>
+        </g>
+        <g fill="#efe3cc"><ellipse cx="200" cy="225" rx="16" ry="6"/></g>
+        <!-- ducks in the paddy -->
+        <defs><g id="hduck" fill="#fffaf1"><ellipse cx="0" cy="0" rx="18" ry="9"/><circle cx="14" cy="-10" r="7"/><path d="M20 -11 l8 2 -8 2z" fill="#e2ae47"/><circle cx="16" cy="-12" r="1.3" fill="#4a3424"/></g></defs>
+        <use href="#hduck" x="520" y="222"/><use href="#hduck" x="565" y="214"/><use href="#hduck" x="610" y="226"/>
+        <use href="#hduck" x="980" y="210"/><use href="#hduck" x="1020" y="218"/>
+        <g transform="translate(190 212)"><path d="M0 0 q-4 -16 6 -24" stroke="#efe3cc" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="8" cy="-26" rx="6" ry="4" fill="#efe3cc"/><path d="M13 -26 l10 2" stroke="#e2ae47" stroke-width="2.5"/></g>
+      </svg>
+    </div>
+    <div class="mist"></div>
+
+    <div class="intro" aria-hidden="true"><div><div class="time">05:30</div><small>雪山山脈的水，正流進三星的稻田</small></div></div>
+    <div class="hero-copy">
+      <div class="eyebrow">宜蘭三星 · 行健有機村</div>
+      <h1>原鴨米</h1>
+      <p>稻鴨共生 · 一年一作的有機米</p>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">往下捲動</div>
+    <div class="clock" id="clock" aria-hidden="true">05:30</div>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="reveal">
+      <span class="kicker">ABOUT YUAN-YA RICE</span>
+      <h2>找回老祖宗的智慧，<br>應節而耕，稻鴨合作。</h2>
+      <p>原鴨有機米來自宜蘭縣三星鄉的行健有機村，是宜蘭第一個有機村。由三星鄉有機米產銷班第五班的十餘位班員，以原始古法有機栽種，讓鴨群在水田裡除蟲除草，維持田間生態平衡。</p>
+      <p>每一次選擇原鴨米，你也一起加入了守護生態的行列。</p>
+      <div class="stats">
+        <div><b>18 公頃</b><span>全數通過有機驗證</span></div>
+        <div><b>一年一作</b><span>休耕養地，順應節氣</span></div>
+        <div><b>第五班</b><span>三星鄉有機米產銷班</span></div>
+      </div>
+    </div>
+    <figure class="story-art photo reveal">
+      <img src="assets/cypress.jpg" alt="行健有機村的落羽松步道與稻田" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PHOTO BAND ================= -->
+<section class="band" id="band" aria-label="理念">
+  <img src="assets/field-wide.jpg" alt="三星鄉行健村的翠綠稻田與遠山" loading="lazy">
+  <div class="band-copy">
+    <p class="band-quote">吃有機食物<br>＝ 保護生態環境</p>
+    <p class="band-sub">有機是一種生活態度，更甚於產業。</p>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey" aria-label="一粒米的旅程">
+  <div class="season-stage" id="seasonStage" data-season="0">
+    <div class="season-top">
+      <span class="kicker">一粒米的旅程 · FROM FIELD TO BOWL</span>
+      <div class="season-tabs" role="tablist" aria-label="選擇階段">
+        <button class="on" role="tab">插秧</button>
+        <button role="tab">稻鴨共生</button>
+        <button role="tab">收割</button>
+        <button role="tab">碾米</button>
+      </div>
+    </div>
+
+    <article class="season-panel on">
+      <div class="season-art photo"><img src="assets/paddy.jpg" alt="剛插秧的行健村水田，遠方是雪山山脈" loading="lazy"></div>
+      <div class="season-copy">
+        <div class="step">STEP 01</div>
+        <div class="big">插秧</div>
+        <div class="months">春耕 · 一年只種一期</div>
+        <h3>雪山山脈的水，<br>流進宜蘭第一有機村。</h3>
+        <p>行健村位在宜蘭水源頭，灌溉水來自雪山山脈。我們一年一作，順應節氣耕種，其餘時間讓土地休耕、好好休養。</p>
+        <div class="chips"><span>宜蘭第一有機村</span><span>雪山山脈水源</span><span>一年一作</span></div>
+      </div>
+    </article>
+
+    <article class="season-panel">
+      <div class="season-art photo"><img src="assets/ducks.jpg" alt="一群白鴨在秧苗間的水田裡游動" loading="lazy"></div>
+      <div class="season-copy">
+        <div class="step">STEP 02</div>
+        <div class="big">稻鴨共生</div>
+        <div class="months">不施農藥 · 不施化肥</div>
+        <h3>田裡最勤勞的員工，<br>是一群鴨子。</h3>
+        <p>禾鴨好動又雜食，會啄食田間的害蟲與雜草；在水面遊走時，腳蹼攪動泥土，還能促進水稻生長。這就是「原鴨米」名字的由來。</p>
+        <div class="chips"><span>鴨群除蟲除草</span><span>腳蹼攪土</span><span>生態平衡</span></div>
+      </div>
+    </article>
+
+    <article class="season-panel">
+      <div class="season-art photo"><video src="assets/harvest.mp4" poster="assets/harvest-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="夕陽下隨風搖曳的金黃稻浪"></video></div>
+      <div class="season-copy">
+        <div class="step">STEP 03</div>
+        <div class="big">收割</div>
+        <div class="months">採收期長 · 慢慢熟成</div>
+        <h3>日夜溫差大，<br>米才會又香又Q又軟。</h3>
+        <p>三星鄉緯度偏北、日照較短，夜晚吹西風，日夜溫差大；電火溪、萬富圳的溪水帶著礦物質與微量元素。稻米採收期長，米粒完整、圓潤透光、耐儲藏。</p>
+        <div class="chips"><span>日夜溫差大</span><span>礦物質灌溉水</span><span>米粒圓潤透光</span></div>
+      </div>
+    </article>
+
+    <article class="season-panel">
+      <div class="season-art photo"><img src="assets/mill-door.jpg" alt="有機碾米館入口" loading="lazy"></div>
+      <div class="season-copy">
+        <div class="step">STEP 04 · 有機碾米館</div>
+        <div class="big">碾米</div>
+        <div class="months">自產自銷 · 產地直送</div>
+        <h3>在自家碾米館碾製，<br>從田裡直接送到你家。</h3>
+        <p>收成的稻穀在農場內的有機碾米館碾製、包裝，不經中間商，產地新鮮直送。來農場時，也歡迎走進碾米館看看。</p>
+        <div class="chips"><span>有機碾米館</span><span>自產自銷</span><span>產地新鮮直送</span></div>
+      </div>
+    </article>
+
+    <div class="season-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ================= DIY ================= -->
+<section class="activities" id="diy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">DIY CLASSES</span>
+      <h2>把一粒米，<br>變成你親手做的點心</h2>
+      <p>使用自家有機米製作，成品可以帶回家。適合親子、校外教學與公司團體。</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="icon" style="background:#f4ece0"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="34" rx="18" ry="6" fill="#c9b58e"/><ellipse cx="17" cy="26" rx="9" ry="8" fill="#fffaf1" stroke="#e5ddd0"/><ellipse cx="31" cy="26" rx="9" ry="8" fill="#e9f0d8" stroke="#d3dcc0"/><ellipse cx="24" cy="19" rx="9" ry="8" fill="#f8dfe3" stroke="#ecc8ce"/></svg></div>
+        <h3>手作麻糬</h3>
+        <p>從蒸糯米、搗米到包餡，體驗古早味麻糬的 Q 彈。</p>
+        <dl><dt>時長</dt><dd>約 60 分鐘</dd><dt>費用</dt><dd>NT$300／人</dd><dt>適合</dt><dd>4 歲以上</dd></dl>
+        <button class="book" data-course="手作麻糬">預約這堂課</button>
+      </article>
+      <article class="card reveal">
+        <div class="icon" style="background:#fbeed2"><svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="20" rx="4" fill="#e2ae47"/><g fill="#fffaf1"><circle cx="14" cy="24" r="2"/><circle cx="20" cy="22" r="2"/><circle cx="27" cy="25" r="2"/><circle cx="34" cy="23" r="2"/><circle cx="17" cy="31" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="31" cy="32" r="2"/></g><path d="M18 10l2 4M24 7v5M30 10l-2 4" stroke="#c4553c" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>爆米香體驗</h3>
+        <p>聽老師傅「碰！」一聲，再親手拌糖、壓模、切塊。</p>
+        <dl><dt>時長</dt><dd>約 40 分鐘</dd><dt>費用</dt><dd>NT$250／人</dd><dt>適合</dt><dd>全年齡</dd></dl>
+        <button class="book" data-course="爆米香體驗">預約這堂課</button>
+      </article>
+      <article class="card reveal">
+        <div class="icon" style="background:#eef3e2"><svg viewBox="0 0 48 48"><path d="M24 8 L40 36 Q40 40 36 40 H12 Q8 40 8 36Z" fill="#fffaf1" stroke="#e5ddd0" stroke-width="1.5"/><rect x="14" y="28" width="20" height="12" fill="#2f3a2a"/><circle cx="24" cy="22" r="3" fill="#e27556"/></svg></div>
+        <h3>親子飯糰便當</h3>
+        <p>用剛煮好的原鴨米捏飯糰、做造型便當，午餐自己做。</p>
+        <dl><dt>時長</dt><dd>約 70 分鐘</dd><dt>費用</dt><dd>NT$350／組</dd><dt>適合</dt><dd>4 歲以上，親子一組</dd></dl>
+        <button class="book" data-course="親子飯糰便當">預約這堂課</button>
+      </article>
+      <article class="card reveal">
+        <div class="icon" style="background:#f6e1d6"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="18" ry="5" fill="#c9b58e"/><ellipse cx="24" cy="31" rx="16" ry="5" fill="#e2ae47"/><ellipse cx="24" cy="26" rx="15" ry="5" fill="#f0c56a"/><ellipse cx="24" cy="21" rx="14" ry="5" fill="#f5d48a"/><path d="M20 18 q4 -8 8 0" fill="#c4553c"/></svg></div>
+        <h3>米穀粉烘焙</h3>
+        <p>用有機米磨成的米穀粉做鬆餅、米蛋糕，學做健康米點心。</p>
+        <dl><dt>時長</dt><dd>約 90 分鐘</dd><dt>費用</dt><dd>NT$450／人</dd><dt>適合</dt><dd>8 歲以上</dd></dl>
+        <button class="book" data-course="米穀粉烘焙">預約這堂課</button>
+      </article>
+    </div>
+    <p class="note">※ DIY 課程內容、時段與費用為規劃範例，請以來電確認為準。</p>
+
+    <div class="garden reveal" id="garden">
+      <img src="assets/garden.jpg" alt="原鴨生態教育園區的認養菜園" loading="lazy">
+      <div class="garden-copy">
+        <span class="kicker">原鴨生態教育園區</span>
+        <h3>認養一塊菜園，<br>從一顆種子種到採收</h3>
+        <p>原鴨教育農場規劃了鄉村田野蔬菜種植區，由專人帶領你從小種子開始種，直到採收都能親自參與。</p>
+        <dl class="garden-facts">
+          <div><dt>面積</dt><dd>約 12 坪畦面</dd></div>
+          <div><dt>種子</dt><dd>約 150 棵玉米種子</dd></div>
+          <div><dt>租期</dt><dd>120 天</dd></div>
+          <div><dt>租金</dt><dd>NT$1,500–2,000</dd></div>
+        </dl>
+        <a class="cta-mini" href="tel:039891319">來電洽詢 03-989-1319</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">SHOP ORGANIC RICE</span>
+      <h2>自產自銷，<br>產地新鮮直送</h2>
+      <p>米粒完整、圓潤透光、耐儲藏，口感香甜。</p>
+    </div>
+    <div class="products">
+      <article class="product reveal">
+        <div class="pic"><img src="assets/products/long-white.png" alt="原鴨有機長秈白米 實品包裝" loading="lazy"></div>
+        <div class="body">
+          <span class="badge">健康低澱粉</span>
+          <h3>原鴨有機長秈白米</h3>
+          <p>粒粒分明、清爽不黏，適合減醣飲食。</p>
+          <div class="buy"><div class="price">NT$150 <s>$180</s> <small>/ 1kg</small><br><span class="alt">2kg NT$300 <s>$320</s></span></div><button class="order-btn" data-product="長秈白米1kg">訂購</button></div>
+        </div>
+      </article>
+      <article class="product reveal">
+        <div class="pic"><img src="assets/products/long-brown.png" alt="原鴨有機長秈糙米 實品包裝" loading="lazy"></div>
+        <div class="body">
+          <span class="badge">免浸泡</span>
+          <h3>原鴨有機長秈糙米</h3>
+          <p>軟Q不硬、粒粒分明，不用浸泡直接煮。</p>
+          <div class="buy"><div class="price">NT$150 <s>$180</s> <small>/ 1kg</small><br><span class="alt">2kg NT$300 <s>$320</s></span></div><button class="order-btn" data-product="長秈糙米1kg">訂購</button></div>
+        </div>
+      </article>
+      <article class="product reveal">
+        <div class="pic"><img src="assets/products/black-rice.jpg" alt="原鴨有機黑糙米 實品包裝" loading="lazy"></div>
+        <div class="body">
+          <span class="badge hot">新品上市</span>
+          <h3>原鴨有機黑糙米</h3>
+          <p>明星新品，色澤深邃，適合與白米混煮。</p>
+          <div class="buy"><div class="price">NT$180 <s>$240</s> <small>/ 1kg</small></div><button class="order-btn" data-product="黑糙米1kg">訂購</button></div>
+        </div>
+      </article>
+      <article class="product reveal">
+        <div class="pic"><img src="assets/products/penglai-white.jpg" alt="一粒生態蓬萊白米 實品包裝" loading="lazy"></div>
+        <div class="body">
+          <span class="badge hot">人氣商品</span>
+          <h3>一粒生態蓬萊白米</h3>
+          <p>香甜Q軟的台灣餐桌經典，每天吃都不膩。</p>
+          <div class="buy"><div class="price">NT$300 <s>$420</s> <small>/ 3kg</small></div><button class="order-btn" data-product="蓬萊白米3kg">訂購</button></div>
+        </div>
+      </article>
+      <article class="product reveal">
+        <div class="pic"><img src="assets/products/germ-rice.jpg" alt="一粒生態長秈胚芽米 實品包裝" loading="lazy"></div>
+        <div class="body">
+          <span class="badge">養生首選</span>
+          <h3>一粒生態長秈胚芽米</h3>
+          <p>保留營養的胚芽，好入口，全家都適合。</p>
+          <div class="buy"><div class="price">NT$300 <s>$420</s> <small>/ 3kg</small></div><button class="order-btn" data-product="長秈胚芽米3kg">訂購</button></div>
+        </div>
+      </article>
+      <article class="product reveal">
+        <div class="pic"><img src="assets/products/yili-brown.jpg" alt="一粒生態長秈糙米 實品包裝" loading="lazy"></div>
+        <div class="body">
+          <span class="badge hot">冠軍銷售</span>
+          <h3>一粒生態長秈糙米</h3>
+          <p>銷售冠軍，3 公斤家庭號最划算。</p>
+          <div class="buy"><div class="price">NT$300 <s>$420</s> <small>/ 3kg</small></div><button class="order-btn" data-product="一粒生態長秈糙米3kg">訂購</button></div>
+        </div>
+      </article>
+      <article class="product reveal">
+        <div class="pic"><img src="assets/products/tricolor-rice.jpg" alt="一粒生態三色米 實品包裝" loading="lazy"></div>
+        <div class="body">
+          <span class="badge">限量預購</span>
+          <h3>一粒生態三色米</h3>
+          <p>多種米混搭，一次吃到不同口感與營養。</p>
+          <div class="buy"><div class="price">NT$300 <s>$350</s> <small>/ 1.6kg</small></div><button class="order-btn" data-product="三色米1.6kg">訂購</button></div>
+        </div>
+      </article>
+      <article class="product reveal">
+        <div class="pic full"><img src="assets/products/gift-600g.jpg" alt="原鴨米伴手禮 600g 實品照片" loading="lazy"></div>
+        <div class="body">
+          <span class="badge">伴手禮</span>
+          <h3>原鴨米伴手禮</h3>
+          <p>婚禮小物、迎賓禮、送禮都合適。</p>
+          <div class="buy"><div class="price">NT$100 <small>/ 600g</small></div><button class="order-btn" data-product="伴手禮600g">訂購</button></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="sub reveal">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#e2ae47"/><path d="M16 28 L36 18 L56 28 V52 L36 60 L16 52Z" fill="#fffaf1"/><path d="M16 28 L36 38 L56 28 M36 38 V60" stroke="#4a3424" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>
+      <div>
+        <h3>整箱訂購，運費免了</h3>
+        <p>1 公斤 24 包、2 公斤 10 包、3 公斤 8 包為一箱。整箱購買免運費，適合家庭囤米、公司團購或送禮。</p>
+      </div>
+      <button class="order-btn" data-product="長秈白米1kg" data-box="1">整箱訂購</button>
+    </div>
+
+    <div class="trust reveal">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#5f8a35" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>全數通過有機驗證</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#5f8a35" stroke-width="2"><path d="M4 20c4-1 6-5 8-9 2 4 4 8 8 9"/><path d="M12 11V4"/></svg>不施農藥化肥</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#5f8a35" stroke-width="2"><rect x="2" y="7" width="13" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>宅配每件運費 NT$150</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#5f8a35" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>可貨到付款（+NT$30）</span>
+    </div>
+    <p class="note">※ 價格依原鴨有機米官網標示，實際以官方公告為準；低溫宅配或離島運費另計。</p>
+  </div>
+</section>
+
+<!-- ================= DUSK / VISIT ================= -->
+<section class="visit" id="visit">
+  <div class="dusk-sun" aria-hidden="true"></div>
+  <div class="night-stars" id="nightStars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">SEE YOU IN SANXING</span>
+      <h2>太陽下山了，<br>帶一袋新米回家吧。</h2>
+      <p>參觀碾米館、上 DIY 課或認養菜園，請先來電預約。</p>
+    </div>
+
+    <div class="visit-grid">
+      <div class="panel reveal">
+        <figure class="visit-photo"><img src="assets/mill.jpg" alt="原鴨有機米農場與碾米館外觀" loading="lazy"></figure>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffe3b8" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <div><h4>農場地址</h4><p>宜蘭縣三星鄉行健村行健二路二段 189 號<br>（三星鄉行政中心東北方約 5 公里）</p>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%89%E6%98%9F%E9%84%89%E8%A1%8C%E5%81%A5%E4%BA%8C%E8%B7%AF%E4%BA%8C%E6%AE%B5189%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖開啟 →</a></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffe3b8" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <div><h4>訂購與預約專線</h4><p><a href="tel:039891319">03-989-1319</a>　傳真 03-989-1526</p></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffe3b8" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <div><h4>線上聯絡</h4><p><a href="mailto:yuan-ya-rice@hotmail.com">yuan-ya-rice@hotmail.com</a></p>
+            <div class="socials">
+              <a href="https://line.naver.jp/ti/p/~039891319" target="_blank" rel="noopener">LINE</a>
+              <a href="https://www.facebook.com/1strice/" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://yuan-ya-rice.myorganic.org.tw/" target="_blank" rel="noopener">線上商城</a>
+            </div></div>
+        </div>
+      </div>
+
+      <div class="panel form reveal" id="book">
+        <div class="fbody">
+          <div class="ftabs" role="tablist">
+            <button type="button" class="on" data-tab="order" role="tab">訂購有機米</button>
+            <button type="button" data-tab="diy" role="tab">預約參訪／DIY</button>
+          </div>
+
+          <form class="fpane on" data-pane="order" id="orderForm">
+            <p>收到訂單後我們會與你確認，並提供匯款資訊。</p>
+            <div class="row2">
+              <div class="field"><label for="o-prod">商品</label>
+                <select id="o-prod" name="prod">
+                  <option value="長秈白米1kg" data-price="150" data-box="24">原鴨有機長秈白米 1kg · NT$150</option>
+                  <option value="長秈白米2kg" data-price="300" data-box="10">原鴨有機長秈白米 2kg · NT$300</option>
+                  <option value="長秈糙米1kg" data-price="150" data-box="24">原鴨有機長秈糙米 1kg · NT$150</option>
+                  <option value="長秈糙米2kg" data-price="300" data-box="10">原鴨有機長秈糙米 2kg · NT$300</option>
+                  <option value="黑糙米1kg" data-price="180" data-box="24">原鴨有機黑糙米 1kg · NT$180</option>
+                  <option value="蓬萊白米3kg" data-price="300" data-box="8">一粒生態蓬萊白米 3kg · NT$300</option>
+                  <option value="長秈胚芽米3kg" data-price="300" data-box="8">一粒生態長秈胚芽米 3kg · NT$300</option>
+                  <option value="一粒生態長秈糙米3kg" data-price="300" data-box="8">一粒生態長秈糙米 3kg · NT$300</option>
+                  <option value="三色米1.6kg" data-price="300" data-box="0">一粒生態三色米 1.6kg · NT$300</option>
+                  <option value="伴手禮600g" data-price="100" data-box="0">原鴨米伴手禮 600g · NT$100</option>
+                </select>
+              </div>
+              <div class="field"><label for="o-qty">數量（包）</label><input id="o-qty" name="qty" type="number" min="1" max="999" value="1" required></div>
+            </div>
+            <p class="boxhint" id="boxHint"></p>
+            <div class="field"><span class="flabel">取貨與付款</span>
+              <div class="radios">
+                <label><input type="radio" name="ship" value="home" checked> 宅配（匯款）</label>
+                <label><input type="radio" name="ship" value="cod"> 宅配（貨到付款）</label>
+                <label><input type="radio" name="ship" value="pickup"> 到農場自取</label>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="o-name">收件人姓名</label><input id="o-name" name="name" required autocomplete="name"></div>
+              <div class="field"><label for="o-tel">手機</label><input id="o-tel" name="tel" type="tel" required autocomplete="tel" inputmode="tel"></div>
+            </div>
+            <div class="field" id="addrField"><label for="o-addr">收件地址</label><input id="o-addr" name="addr" autocomplete="street-address" required></div>
+            <div class="total"><span id="shipNote">宅配運費 NT$150</span><b id="total">NT$300</b></div>
+            <button class="btn" type="submit">送出訂單</button>
+          </form>
+
+          <form class="fpane" data-pane="diy" id="diyForm">
+            <p>參訪、DIY 課程與菜園認養都需事先預約，我們會回電確認。</p>
+            <div class="field"><label for="d-course">想預約的項目</label>
+              <select id="d-course" name="course">
+                <option>手作麻糬</option><option>爆米香體驗</option><option>親子飯糰便當</option><option>米穀粉烘焙</option><option>碾米館參觀</option><option>菜園認養</option><option>團體／校外教學</option>
+              </select>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="d-date">希望日期</label><input id="d-date" name="date" type="date" required></div>
+              <div class="field"><label for="d-n">人數</label><input id="d-n" name="n" type="number" min="1" max="200" value="2" required></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="d-name">聯絡人姓名</label><input id="d-name" name="name" required autocomplete="name"></div>
+              <div class="field"><label for="d-tel">手機</label><input id="d-tel" name="tel" type="tel" required autocomplete="tel" inputmode="tel"></div>
+            </div>
+            <button class="btn" type="submit">送出預約</button>
+          </form>
+        </div>
+        <div class="thanks" role="status">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#e2ae47"/><path d="M20 33l8 8 16-17" stroke="#4a3424" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 id="thanksTitle">收到了！</h3>
+          <p>我們會盡快與你聯繫。急件請直接來電 03-989-1319。<br>（此表單為示範，尚未連接後台）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dusk-hills" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0 120 C200 60 380 90 560 110 C760 130 900 50 1100 70 C1260 85 1360 110 1440 100 V220 H0Z" fill="#4a3a5e"/>
+      <path d="M0 160 C240 120 480 150 720 160 C960 170 1200 120 1440 140 V220 H0Z" fill="#2f2642"/>
+      <g transform="translate(1000 80)"><rect x="0" y="26" width="80" height="44" fill="#2f2642"/><path d="M-4 28 L40 4 L84 28Z" fill="#2f2642"/><rect x="10" y="38" width="12" height="10" fill="#ffd77a"/><rect x="30" y="38" width="12" height="10" fill="#ffd77a"/></g>
+      <g fill="#2f2642"><circle cx="300" cy="118" r="18"/><circle cx="322" cy="112" r="22"/><rect x="310" y="120" width="5" height="30"/></g>
+    </svg>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo"><img src="assets/logos/logo-yuanya-full.png" alt="原鴨米 YUAN-YA RICE 商標"></div>
+  <p>宜蘭縣三星鄉有機米產銷班第五班 · 宜蘭縣三星鄉行健村行健二路二段 189 號 · 03-989-1319</p>
+  <p>© 2026 原鴨有機米</p>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  if (reduce) $$('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  const dawn = $('#dawn'), stage = dawn.querySelector('.stage'), clock = $('#clock'), nav = $('#nav');
+  const band = $('#band'), journey = $('#journey'), sStage = $('#seasonStage');
+  const panels = [...sStage.querySelectorAll('.season-panel')];
+  const tabs = [...sStage.querySelectorAll('.season-tabs button')];
+  const blades = document.getElementById('blades');
+
+  // stars
+  const sprinkle = (el, n, maxTop) => {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('i');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * maxTop + '%';
+      s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+      s.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+      el.appendChild(s);
+    }
+  };
+  sprinkle($('#stars'), 70, 60);
+  sprinkle($('#nightStars'), 40, 70);
+
+  // sky colour keyframes: [progress, top rgb, bottom rgb]
+  const sky = [
+    [0.00, [30, 35, 71], [58, 53, 96]],
+    [0.40, [91, 111, 168], [240, 168, 126]],
+    [0.75, [140, 196, 232], [250, 222, 180]],
+    [1.00, [159, 208, 238], [248, 236, 210]],
+  ];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const mix = (c1, c2, t) => `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], t))).join(',')})`;
+  const skyAt = p => {
+    for (let i = 0; i < sky.length - 1; i++) {
+      const [p0, t0, b0] = sky[i], [p1, t1, b1] = sky[i + 1];
+      if (p <= p1) { const t = (p - p0) / (p1 - p0); return [mix(t0, t1, t), mix(b0, b1, t)]; }
+    }
+    const last = sky[sky.length - 1];
+    return [mix(last[1], last[1], 0), mix(last[2], last[2], 0)];
+  };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const progress = el => {
+    const r = el.getBoundingClientRect();
+    return clamp(-r.top / (r.height - innerHeight));
+  };
+
+  let current = -1;
+  const setStep = i => {
+    if (i === current) return;
+    current = i;
+    sStage.dataset.season = i;
+    panels.forEach((p, k) => p.classList.toggle('on', k === i));
+    tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
+  };
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const p = reduce ? 1 : progress(dawn);
+    dawn.style.setProperty('--p', p.toFixed(4));
+    const [top, bot] = skyAt(p);
+    stage.style.setProperty('--sky-top', top);
+    stage.style.setProperty('--sky-bot', bot);
+    const mins = Math.round(5.5 * 60 + p * 150); // 05:30 → 08:00
+    clock.textContent = String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+    if (blades && !reduce) blades.style.transform = `rotate(${p * 540}deg)`;
+    nav.classList.toggle('solid', dawn.getBoundingClientRect().bottom < 80);
+    const sp = progress(journey);
+    sStage.style.setProperty('--sp', sp.toFixed(4));
+    setStep(Math.min(3, Math.floor(sp * 4)));
+    const br = band.getBoundingClientRect();
+    band.style.setProperty('--bp', reduce ? 0.5 : clamp((innerHeight - br.top) / (innerHeight + br.height)).toFixed(4));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => {
+    const top = journey.offsetTop + (journey.offsetHeight - innerHeight) * (i + 0.5) / 4;
+    scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  // reveal on view
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  // ---------- forms ----------
+  const formBox = $('#book');
+  const ftabs = $$('.ftabs button'), panes = $$('.fpane');
+  const openTab = name => {
+    formBox.classList.remove('done');
+    ftabs.forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+    panes.forEach(p => p.classList.toggle('on', p.dataset.pane === name));
+  };
+  const goForm = name => {
+    openTab(name);
+    formBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  };
+  ftabs.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+  $$('[data-open]').forEach(a => a.addEventListener('click', () => openTab(a.dataset.open)));
+
+  // DIY buttons → preselect course
+  const course = $('#d-course');
+  $$('[data-course]').forEach(b => b.addEventListener('click', () => {
+    course.value = b.dataset.course;
+    goForm('diy');
+  }));
+
+  // order form
+  const prod = $('#o-prod'), qty = $('#o-qty'), addrField = $('#addrField'), addr = $('#o-addr');
+  const totalEl = $('#total'), shipNote = $('#shipNote'), boxHint = $('#boxHint');
+  const SHIP = 150, COD = 30;
+  const fmt = n => 'NT$' + n.toLocaleString('en-US');
+  const calc = () => {
+    const opt = prod.selectedOptions[0];
+    const price = +opt.dataset.price, box = +opt.dataset.box;
+    const q = Math.max(1, parseInt(qty.value, 10) || 1);
+    const ship = $('input[name="ship"]:checked').value;
+    const home = ship !== 'pickup';
+    const fullBox = box > 0 && q >= box;
+    const fee = home && !fullBox ? SHIP + (ship === 'cod' ? COD : 0) : (ship === 'cod' ? COD : 0);
+    addrField.hidden = !home;
+    addr.required = home;
+    boxHint.textContent = box > 0
+      ? (fullBox ? `✓ 已達整箱（${box} 包），免運費` : `買滿 ${box} 包為一箱，整箱免運費`)
+      : '';
+    shipNote.textContent = !home ? '到農場自取 · 免運'
+      : fullBox ? (ship === 'cod' ? '整箱免運 · 貨到付款手續費 NT$30' : '整箱免運')
+      : (ship === 'cod' ? '運費 NT$150 + 貨到付款 NT$30' : '宅配運費 NT$150');
+    totalEl.textContent = fmt(price * q + fee);
+  };
+  [prod, qty].forEach(el => el.addEventListener('input', calc));
+  $$('input[name="ship"]').forEach(r => r.addEventListener('change', calc));
+  $$('[data-product]').forEach(b => b.addEventListener('click', () => {
+    prod.value = b.dataset.product;
+    if (b.dataset.box) qty.value = prod.selectedOptions[0].dataset.box;
+    calc();
+    goForm('order');
+  }));
+  calc();
+
+  $('#d-date').min = new Date().toISOString().slice(0, 10);
+  const done = title => e => {
+    e.preventDefault();
+    $('#thanksTitle').textContent = title;
+    formBox.classList.add('done');
+  };
+  $('#diyForm').addEventListener('submit', done('收到你的預約了！'));
+  $('#orderForm').addEventListener('submit', done('收到你的訂單了！'));
+})();
+</script>
+</body>
+</html>

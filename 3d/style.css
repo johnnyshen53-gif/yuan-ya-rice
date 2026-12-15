@@ -1,0 +1,324 @@
+:root{
+  --cream:#f7f0e3;
+  --paper:#fffaf1;
+  --soil:#4a3424;
+  --soil-soft:#7a5f49;
+  --leaf:#5f8a35;
+  --leaf-deep:#3f6224;
+  --wheat:#e2ae47;
+  --wheat-soft:#ffe3a8;
+  --glass:rgba(28,22,18,.56);
+  --glass-strong:rgba(24,19,16,.74);
+  --glass-border:rgba(255,244,218,.24);
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --radius:22px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--sans);color:#fff;background:#1c2138;overflow:hidden;-webkit-font-smoothing:antialiased}
+body.flat-mode{overflow-y:auto;overflow-x:hidden;height:auto}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+[hidden]{display:none!important}
+
+/* ---------- 3D Canvas ---------- */
+#stage3d{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;display:block}
+body.flat-mode #stage3d{opacity:.35;filter:saturate(.85)}
+
+/* ---------- Entrance Loader ---------- */
+#loader{position:fixed;inset:0;z-index:200;display:grid;place-content:center;text-align:center;gap:14px;
+  background:var(--cream);color:var(--soil);transition:opacity .6s ease,visibility .6s ease}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+#loader img{width:116px;height:auto;margin:0 auto}
+#loader p{font-family:var(--serif);letter-spacing:.28em;font-size:.9rem;color:var(--soil-soft)}
+.load-bar{width:160px;height:2px;background:rgba(74,52,36,.15);border-radius:99px;margin:0 auto;overflow:hidden}
+.load-bar i{display:block;height:100%;width:100%;background:var(--leaf);transform-origin:left;animation:loadgrow .75s ease forwards}
+@keyframes loadgrow{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+
+/* ---------- Top HUD ---------- */
+.hud-top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px clamp(16px,3.2vw,34px);background:linear-gradient(180deg,rgba(18,16,24,.52),rgba(18,16,24,0));pointer-events:none}
+.hud-top > *{pointer-events:auto}
+.brand-pill{display:flex;align-items:center;gap:10px;text-decoration:none;padding:6px 14px 6px 8px;border-radius:999px;
+  background:rgba(255,250,241,.92);color:var(--soil);box-shadow:0 8px 24px -10px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.7)}
+.brand-pill img{height:30px;width:auto}
+.brand-pill b{font-family:var(--serif);font-size:1.05rem;letter-spacing:.12em}
+.brand-pill small{font-size:.66rem;letter-spacing:.16em;color:var(--soil-soft);display:block;line-height:1.1}
+
+.hud-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.seg{display:inline-flex;background:rgba(22,18,16,.56);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);border-radius:999px;padding:3px}
+.seg button{padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.06em;opacity:.75;transition:all .25s}
+.seg button.on{background:var(--paper);color:var(--soil);opacity:1}
+
+.pill-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-size:.84rem;font-weight:700;letter-spacing:.06em;
+  background:rgba(22,18,16,.56);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);
+  transition:background .25s,transform .2s;white-space:nowrap}
+.pill-btn:hover{background:rgba(36,28,22,.78);transform:translateY(-1px)}
+.pill-btn.gold{background:var(--wheat);color:var(--soil);border-color:transparent}
+.pill-btn.gold:hover{background:#ecc061}
+.pill-btn .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.pill-btn .eq i{width:2px;height:4px;background:currentColor;border-radius:2px;transition:height .2s}
+.pill-btn.on .eq i:nth-child(1){animation:eq 1.1s ease-in-out infinite}
+.pill-btn.on .eq i:nth-child(2){animation:eq 1.1s ease-in-out .25s infinite}
+.pill-btn.on .eq i:nth-child(3){animation:eq 1.1s ease-in-out .5s infinite}
+@keyframes eq{0%,100%{height:4px}50%{height:12px}}
+
+/* ---------- Right Station Rail & Step Buttons ---------- */
+.rail{position:fixed;right:clamp(12px,2.4vw,28px);top:50%;translate:0 -50%;z-index:55;display:flex;align-items:center;gap:12px}
+.rail-track{width:2px;height:190px;background:rgba(255,255,255,.22);border-radius:99px;position:relative;overflow:hidden}
+#railFill{position:absolute;inset:0 0 auto 0;height:0%;background:var(--wheat);border-radius:99px}
+.rail-dots{display:flex;flex-direction:column;gap:14px}
+.rail-dot{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:.76rem;letter-spacing:.12em;color:rgba(255,255,255,.65);transition:color .25s}
+.rail-dot span{opacity:0;transform:translateX(6px);transition:all .25s;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.rail-dot:hover span,.rail-dot.on span{opacity:1;transform:none}
+.rail-dot i{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);transition:all .25s;flex:0 0 auto}
+.rail-dot.on{color:var(--wheat-soft)}
+.rail-dot.on i{background:var(--wheat);border-color:var(--wheat);transform:scale(1.25)}
+
+.stepper{position:fixed;right:clamp(14px,2.4vw,28px);bottom:20px;z-index:55;display:flex;gap:8px}
+.stepper button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;
+  background:rgba(22,18,16,.58);backdrop-filter:blur(12px);border:1px solid var(--glass-border);transition:all .2s}
+.stepper button:hover:not(:disabled){background:var(--wheat);color:var(--soil);border-color:transparent}
+.stepper button:disabled{opacity:.3;cursor:not-allowed}
+body.flat-mode .stepper,body.flat-mode .rail{display:none}
+
+/* ---------- 3D World Stage ---------- */
+.world{position:fixed;inset:0;z-index:10;perspective:1300px;perspective-origin:50% 48%;pointer-events:none}
+body.flat-mode .world{position:relative;inset:auto;perspective:none;pointer-events:auto;padding:86px 0 60px;display:flex;flex-direction:column;gap:48px}
+
+.station{position:absolute;inset:0;display:grid;place-items:center;padding:82px clamp(16px,5vw,92px) 46px;
+  transform-style:preserve-3d;will-change:transform,opacity;transition:none}
+body.flat-mode .station{position:relative;inset:auto;min-height:auto;padding:24px clamp(16px,4vw,48px);opacity:1!important;visibility:visible!important;transform:none!important}
+
+.st-inner{width:min(1120px,100%);margin:0 auto}
+
+/* ---------- Station 01: Dawn Hero ---------- */
+.hero-box{text-align:center;max-width:740px;margin:0 auto;padding:clamp(26px,4vw,44px) clamp(20px,4vw,42px);
+  border-radius:30px;background:radial-gradient(circle at 50% 0%,rgba(28,22,20,.46),rgba(20,17,22,.30));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,244,218,.22);
+  box-shadow:0 30px 70px -25px rgba(0,0,0,.45)}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;
+  background:rgba(255,250,241,.92);color:var(--soil);font-size:.8rem;font-weight:700;letter-spacing:.2em;margin-bottom:18px}
+.hero-mark{width:clamp(110px,16vw,152px);height:auto;margin:0 auto 14px;background:rgba(255,250,241,.94);
+  padding:12px 16px;border-radius:22px;box-shadow:0 16px 40px -16px rgba(0,0,0,.45)}
+.hero-box h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.8rem,7.2vw,5.2rem);line-height:1.08;letter-spacing:.18em;
+  margin-right:-.18em;text-shadow:0 4px 28px rgba(0,0,0,.35)}
+.hero-box .lead{font-family:var(--serif);font-size:clamp(1.02rem,2vw,1.34rem);letter-spacing:.14em;margin-top:14px;color:var(--wheat-soft)}
+.hero-box .sub{font-size:.94rem;opacity:.88;margin-top:10px;line-height:1.7}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:.95rem;
+  letter-spacing:.08em;background:var(--wheat);color:var(--soil);transition:transform .2s,box-shadow .2s;text-decoration:none}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.cta-btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.cta-btn.ghost:hover{background:rgba(255,255,255,.24)}
+.scroll-cue{margin-top:20px;font-size:.78rem;letter-spacing:.26em;opacity:.76}
+
+/* ---------- Glass Surfaces ---------- */
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);
+  border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:0 28px 60px -24px rgba(0,0,0,.55)}
+.kicker{display:inline-block;font-size:.76rem;letter-spacing:.3em;color:var(--wheat-soft);font-weight:700;margin-bottom:8px;text-transform:uppercase}
+.st-title{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.28;letter-spacing:.06em}
+
+/* ---------- Station 02: Cinema & Story ---------- */
+.cinema-grid{display:grid;grid-template-columns:1.12fr .98fr;gap:clamp(18px,3vw,30px);align-items:stretch;max-height:min(580px,74svh)}
+.cinema-screen{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,244,218,.32);
+  background:#15120f;box-shadow:0 32px 70px -22px rgba(0,0,0,.65);display:flex;flex-direction:column}
+.screen-frame{position:relative;flex:1;min-height:240px;max-height:420px;overflow:hidden;cursor:pointer}
+.screen-frame video{width:100%;height:100%;object-fit:cover}
+.screen-overlay{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(14,12,10,.82),transparent);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.screen-overlay b{font-family:var(--serif);font-size:1.1rem;display:block}
+.screen-overlay span{font-size:.82rem;opacity:.82}
+.play-chip{padding:8px 14px;border-radius:999px;background:var(--wheat);color:var(--soil);font-weight:700;font-size:.82rem;white-space:nowrap}
+.thumb-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:rgba(18,15,12,.85)}
+.thumb-item{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/10;border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.thumb-item img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.thumb-item:hover img{transform:scale(1.07)}
+.thumb-item span{position:absolute;inset:auto 0 0 0;font-size:.72rem;padding:4px 8px;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);text-align:left}
+
+.story-glass{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center}
+.story-glass p{margin-top:12px;font-size:.95rem;line-height:1.78;color:rgba(255,250,241,.88)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 22px}
+.stat-row div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 10px;text-align:center}
+.stat-row strong{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--wheat-soft)}
+.stat-row span{font-size:.75rem;opacity:.82}
+
+/* ---------- Station 03: 3 Glass Monoliths (DIY / Mill / Garden) ---------- */
+.st-head{text-align:center;margin-bottom:clamp(14px,2vw,22px);text-shadow:0 2px 24px rgba(16,12,8,.68)}
+.st-head p{margin-top:6px;font-size:.92rem;opacity:.92}
+.tri-glass{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.monolith{padding:22px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.monolith:hover{transform:translateY(-6px);border-color:rgba(255,227,168,.55)}
+.monolith.featured{background:rgba(36,28,20,.72);border-color:rgba(226,174,71,.62);box-shadow:0 32px 70px -20px rgba(0,0,0,.65),0 0 0 1px rgba(226,174,71,.22)}
+.mono-pic{border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);cursor:pointer}
+.mono-pic img{width:100%;height:100%;object-fit:cover}
+.mono-tag{align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.12em;padding:3px 10px;border-radius:999px;
+  background:rgba(226,174,71,.2);color:var(--wheat-soft);margin-bottom:8px}
+.monolith h3{font-family:var(--serif);font-size:1.25rem;letter-spacing:.04em}
+.monolith p{font-size:.86rem;line-height:1.62;color:rgba(255,250,241,.84);margin-top:6px}
+.mono-list{list-style:none;margin:10px 0 14px;display:grid;gap:5px;align-content:start;font-size:.82rem;color:rgba(255,250,241,.9);flex:1}
+.mono-list li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.08)}
+.mono-list li b{color:var(--wheat-soft);white-space:nowrap}
+.mono-actions{display:flex;gap:8px;margin-top:auto}
+.mono-actions button{flex:1;padding:10px 12px;border-radius:999px;font-size:.84rem;font-weight:700}
+.btn-solid{background:var(--wheat);color:var(--soil)}
+.btn-outline{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
+.btn-outline:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- Station 04: Organic Rice Gallery ---------- */
+.shop-shell{padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;max-height:calc(100svh - 138px)}
+body.flat-mode .shop-shell{max-height:none}
+.shop-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transition:all .2s}
+.filters button.on{background:var(--paper);color:var(--soil);border-color:transparent}
+
+.scroll-box{overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(226,174,71,.5) transparent}
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.s-card{background:rgba(255,250,241,.96);color:var(--soil);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 12px 28px -14px rgba(0,0,0,.4)}
+.s-pic{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid rgba(74,52,36,.1)}
+.s-pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+.s-pic.cover img{object-fit:cover;padding:0}
+.s-body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.s-badge{align-self:flex-start;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#e8f0d9;color:var(--leaf-deep);margin-bottom:6px}
+.s-badge.hot{background:#fbe1d8;color:#b2452e}
+.s-card h4{font-family:var(--serif);font-size:1rem;line-height:1.3}
+.s-card p{font-size:.78rem;color:var(--soil-soft);margin-top:4px;flex:1}
+.s-buy{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
+.s-price{font-family:var(--serif);font-weight:900;font-size:1rem}
+.s-price s{font-family:var(--sans);font-size:.72rem;font-weight:400;color:#9b8673}
+.s-price small{font-family:var(--sans);font-size:.72rem;font-weight:400;color:var(--soil-soft)}
+.s-btn{background:var(--leaf);color:#fff;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700}
+.s-btn:hover{background:var(--leaf-deep)}
+
+.shop-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:.82rem;color:var(--wheat-soft)}
+
+/* ---------- Station 05: Dusk Contact ---------- */
+.dusk-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.dusk-card{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between}
+.dusk-photo{border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin-bottom:16px;border:1px solid rgba(255,255,255,.18)}
+.dusk-photo img{width:100%;height:100%;object-fit:cover}
+.info-list{display:grid;gap:12px;font-size:.92rem}
+.info-list div b{display:block;font-size:.78rem;letter-spacing:.14em;color:var(--wheat-soft);margin-bottom:2px}
+.info-list a{text-decoration:none}
+.info-list a:hover{text-decoration:underline}
+.social-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.social-row a{padding:7px 14px;border-radius:999px;font-size:.84rem;font-weight:700;text-decoration:none;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28)}
+.social-row a:hover{background:rgba(255,255,255,.26)}
+
+.dusk-cta{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
+.dusk-logo{background:var(--paper);padding:14px 20px;border-radius:20px;box-shadow:0 16px 36px -14px rgba(0,0,0,.5)}
+.dusk-logo img{height:82px;width:auto}
+.dusk-cta p{font-size:.94rem;color:rgba(255,250,241,.86);max-width:360px;line-height:1.7}
+.dusk-btns{display:flex;flex-direction:column;gap:10px;width:min(300px,100%)}
+.dusk-btns button{width:100%;justify-content:center}
+.copyright{font-size:.76rem;opacity:.62;margin-top:8px}
+
+/* ---------- Modal Overlay Base ---------- */
+.modal-bg{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;
+  background:rgba(12,10,16,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;transition:opacity .25s ease}
+.modal-bg.open{opacity:1}
+
+/* ---------- 3D Flipbook Modal ---------- */
+.bk-wrap{width:min(540px,100%);position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.bk-close{position:absolute;top:-12px;right:-8px;z-index:20;width:38px;height:38px;border-radius:50%;
+  background:var(--paper);color:var(--soil);font-size:1.35rem;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.bk-pages{position:relative;width:100%;height:min(580px,74svh);perspective:1600px}
+.bk-sheet{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.4,.08,.2,1),opacity .45s ease;pointer-events:none}
+.bk-sheet.current{pointer-events:auto}
+.bk-sheet.flipped{transform:rotateY(-168deg);opacity:0;pointer-events:none}
+.bk-face{position:absolute;inset:0;background:var(--paper);color:var(--soil);border-radius:6px 20px 20px 6px;
+  padding:clamp(22px,4vw,36px);box-shadow:inset 16px 0 28px -18px rgba(74,52,36,.24),0 24px 60px -18px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;overflow-y:auto;border:1px solid rgba(74,52,36,.12)}
+.bk-cover{margin:auto 0;text-align:center}
+.bk-logo{width:140px;height:auto;margin:0 auto 14px}
+.bk-tag{display:inline-block;font-size:.76rem;letter-spacing:.26em;color:var(--leaf-deep);background:#e8f0d9;padding:4px 12px;border-radius:999px;font-weight:700;margin-bottom:14px}
+.bk-cover h2{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.32;letter-spacing:.08em}
+.bk-sub{margin-top:12px;color:var(--soil-soft);font-family:var(--serif)}
+.bk-meta{margin-top:26px;padding-top:14px;border-top:1px solid rgba(74,52,36,.14);font-size:.8rem;color:var(--soil-soft)}
+.bk-page-inner h3{font-family:var(--serif);font-size:1.38rem;display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(74,52,36,.14);margin-bottom:14px}
+.bk-page-inner h3 b{font-size:.82rem;background:var(--leaf);color:#fff;padding:2px 8px;border-radius:6px;letter-spacing:.1em}
+.bk-page-inner p{font-size:.92rem;line-height:1.75;color:var(--soil-soft);margin-bottom:12px}
+.bk-note{font-size:.8rem!important;background:#f4ece0;padding:8px 12px;border-radius:10px;color:var(--soil)!important}
+.bk-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.bk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.bk-grid3 div,.bk-grid2 div{background:#f7f0e3;border-radius:12px;padding:12px 10px;text-align:center}
+.bk-grid3 strong,.bk-grid2 strong{display:block;font-family:var(--serif);color:var(--leaf-deep);font-size:1.05rem}
+.bk-grid3 span,.bk-grid2 span{font-size:.75rem;color:var(--soil-soft)}
+.bk-list{list-style:none;display:grid;gap:10px;margin-bottom:14px}
+.bk-list li{font-size:.88rem;line-height:1.6;padding:10px 12px;background:#f7f0e3;border-radius:12px;color:var(--soil-soft)}
+.bk-list li b{color:var(--soil)}
+.bk-actions{display:flex;gap:10px;margin-top:10px}
+.bk-cta{flex:1;padding:12px;border-radius:999px;background:var(--leaf);color:#fff;font-weight:700;font-size:.9rem}
+.bk-cta.ghost{background:var(--cream);color:var(--soil);border:1.5px solid var(--soil)}
+.bk-folio{margin-top:auto;padding-top:12px;text-align:right;font-family:var(--serif);font-size:.78rem;color:#a08a74;letter-spacing:.16em}
+.bk-nav{display:flex;align-items:center;gap:18px;background:rgba(255,250,241,.14);border:1px solid rgba(255,255,255,.24);padding:6px 16px;border-radius:999px}
+.bk-nav button{width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--soil);font-size:1.2rem;font-weight:700}
+.bk-nav button:disabled{opacity:.35;cursor:not-allowed}
+.bk-num{font-family:var(--serif);letter-spacing:.16em;font-size:.9rem}
+
+/* ---------- Lightbox Modal ---------- */
+.lb-box{width:min(860px,100%);background:#171412;border:1px solid var(--glass-border);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.lb-stage{aspect-ratio:16/10;background:#0c0a09;display:grid;place-items:center}
+.lb-stage img,.lb-stage video{width:100%;height:100%;object-fit:contain;max-height:66svh}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.lb-title{font-family:var(--serif);font-size:1.08rem}
+.lb-cap{font-size:.84rem;opacity:.78;margin-top:2px}
+.lb-arrows{display:flex;gap:8px}
+.lb-arrows button,.lb-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.15rem}
+.lb-close{position:absolute;top:12px;right:12px;z-index:5;background:rgba(0,0,0,.55)}
+
+/* ---------- Order / DIY Modal ---------- */
+.om-box{width:min(540px,100%);max-height:88svh;overflow-y:auto;background:var(--paper);color:var(--soil);border-radius:24px;padding:clamp(22px,4vw,32px);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.om-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#efe6d6;color:var(--soil);font-size:1.25rem;font-weight:700}
+.om-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#efe6d6;padding:4px;border-radius:999px;margin:8px 0 18px}
+.om-tabs button{padding:9px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--soil-soft)}
+.om-tabs button.on{background:var(--leaf);color:#fff}
+.om-pane{display:none}.om-pane.on{display:block}
+.om-field{display:grid;gap:5px;margin-bottom:12px}
+.om-field label{font-size:.84rem;font-weight:700;color:var(--soil-soft)}
+.om-field input,.om-field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(74,52,36,.2);background:#fff;color:var(--soil);font:inherit}
+.om-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.om-radios{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem}
+.om-radios label{display:flex;align-items:center;gap:5px;font-weight:500;color:var(--soil)}
+.om-hint{font-size:.8rem;color:var(--leaf-deep);margin:-4px 0 10px;min-height:1.1em}
+.om-total{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid rgba(74,52,36,.14);margin-top:4px}
+.om-total b{font-family:var(--serif);font-size:1.45rem;color:var(--leaf-deep)}
+.om-submit{width:100%;padding:13px;border-radius:999px;background:var(--wheat);color:var(--soil);font-weight:900;font-size:1rem;letter-spacing:.1em}
+.om-thanks{text-align:center;padding:24px 8px}
+.om-thanks h3{font-family:var(--serif);font-size:1.5rem;color:var(--leaf-deep);margin-bottom:8px}
+.om-thanks p{font-size:.92rem;color:var(--soil-soft);line-height:1.7}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .cinema-grid,.tri-glass,.dusk-grid{grid-template-columns:1fr;max-height:none}
+  .shop-shell{max-height:none}
+  .shop-grid{grid-template-columns:repeat(2,1fr)}
+  .station{padding:76px 14px 76px;overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:start}
+  .rail{display:none}
+  .brand-pill small{display:none}
+}
+@media (max-width:560px){
+  .hud-top{padding:10px 12px;gap:6px}
+  .brand-pill{padding:4px 10px 4px 6px;gap:6px}
+  .brand-pill img{height:24px}
+  .brand-pill b{font-size:.92rem}
+  .hud-controls{gap:5px}
+  .seg button{padding:4px 9px;font-size:.76rem}
+  .pill-btn{padding:6px 10px;font-size:.78rem}
+  .hud-controls .pill-btn .lbl{display:none}
+  .shop-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .s-body{padding:10px}
+  .s-card h4{font-size:.88rem}
+  .s-buy{flex-direction:column;align-items:stretch}
+  .stat-row{grid-template-columns:1fr 1fr 1fr}
+  .om-row2{grid-template-columns:1fr}
+}

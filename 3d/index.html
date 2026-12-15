@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原鴨有機米｜3D 沉浸式農場漫遊・宜蘭三星行健有機村</title>
+<meta name="description" content="走進宜蘭三星行健有機村的 3D 稻鴨共生農場：原鴨有機米線上選購、無塵碾米館導覽、DIY 體驗、菜園認養與互動產地手冊。">
+<meta property="og:title" content="原鴨有機米｜3D 沉浸式農場漫遊・宜蘭三星行健有機村">
+<meta property="og:description" content="找回老祖宗的智慧，應節而耕，稻鴨合作。18 公頃全數有機驗證，體驗 3D 稻田漫遊、互動產地手冊與實品有機米選購。">
+<meta property="og:image" content="https://johnnyshen53-gif.github.io/yuan-ya-rice/assets/field-wide.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/logos/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Entrance Loader -->
+<div id="loader" aria-hidden="true">
+  <img src="../assets/logos/logo-yuanya-full.png" alt="原鴨米">
+  <div class="load-bar"><i></i></div>
+  <p>正在進入三星行健有機村</p>
+</div>
+
+<!-- WebGL2 3D Sanxing Organic Valley Canvas -->
+<canvas id="stage3d" aria-hidden="true"></canvas>
+
+<!-- Top Floating HUD -->
+<header class="hud-top">
+  <a class="brand-pill" href="#top" data-go="0" aria-label="原鴨有機米 回到開場">
+    <img src="../assets/logos/logo-yuanya-mark.png" alt="原鴨米古字鴨商標">
+    <div>
+      <b>原鴨米</b>
+      <small>YUAN-YA RICE</small>
+    </div>
+  </a>
+
+  <div class="hud-controls">
+    <div class="seg" role="group" aria-label="瀏覽模式">
+      <button type="button" id="mode3d" class="on">3D</button>
+      <button type="button" id="modeFlat">平面</button>
+    </div>
+    <button type="button" id="musicBtn" class="pill-btn" aria-pressed="false" title="切換田園環境音">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="lbl">環境音 關</span>
+    </button>
+    <button type="button" class="pill-btn" data-open-book="0">產地手冊</button>
+    <button type="button" class="pill-btn gold" data-open-order="order">訂購／預約</button>
+  </div>
+</header>
+
+<!-- Right Station Rail -->
+<nav class="rail" aria-label="3D 站點導覽">
+  <div class="rail-dots">
+    <button type="button" class="rail-dot on"><span>01 破曉三星</span><i></i></button>
+    <button type="button" class="rail-dot"><span>02 稻鴨影廳</span><i></i></button>
+    <button type="button" class="rail-dot"><span>03 碾米館與 DIY</span><i></i></button>
+    <button type="button" class="rail-dot"><span>04 有機米展示廊</span><i></i></button>
+    <button type="button" class="rail-dot"><span>05 暮色聯絡</span><i></i></button>
+  </div>
+  <div class="rail-track" aria-hidden="true"><div id="railFill"></div></div>
+</nav>
+
+<!-- Stepper Buttons -->
+<div class="stepper" aria-label="切換上一站或下一站">
+  <button type="button" id="stepPrev" aria-label="上一站">↑</button>
+  <button type="button" id="stepNext" aria-label="下一站">↓</button>
+</div>
+
+<!-- 3D Projected Station World -->
+<main class="world" id="top">
+
+  <!-- ========== STATION 01: DAWN ARRIVAL ========== -->
+  <section class="station" aria-label="破曉三星">
+    <div class="st-inner">
+      <div class="hero-box">
+        <div class="hero-badge">宜蘭三星 · 行健有機村</div>
+        <img class="hero-mark" src="../assets/logos/logo-yuanya-mark.png" alt="原鴨米古字拼鴨商標">
+        <h1>原鴨米</h1>
+        <p class="lead">找回老祖宗的智慧 · 應節而耕 · 稻鴨合作</p>
+        <p class="sub">18 公頃全數有機驗證，一年一作。捲動滑鼠飛越三星稻田，走進無塵碾米館。</p>
+        <div class="hero-actions">
+          <button type="button" class="cta-btn" data-go="1">開始 3D 農場漫遊 ↓</button>
+          <button type="button" class="cta-btn ghost" data-open-book="0">翻閱產地手冊</button>
+        </div>
+        <div class="scroll-cue">SCROLL · 滾動或點右側站點前進</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATION 02: LIVING PADDY CINEMA ========== -->
+  <section class="station" aria-label="稻鴨影廳">
+    <div class="st-inner">
+      <div class="cinema-grid">
+        <div class="cinema-screen">
+          <div class="screen-frame" data-lightbox="0" role="button" tabindex="0" aria-label="放大觀看金黃稻浪影片">
+            <video src="../assets/harvest.mp4" poster="../assets/harvest-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="screen-overlay">
+              <div>
+                <b>三星金黃稻浪 · 實景動態</b>
+                <span>日夜溫差大、吹西風，稻穗慢慢熟成</span>
+              </div>
+              <span class="play-chip">▶ 大銀幕播放</span>
+            </div>
+          </div>
+          <div class="thumb-strip">
+            <button type="button" class="thumb-item" data-lightbox="1">
+              <img src="../assets/ducks.jpg" alt="鴨群在水田除蟲除草">
+              <span>稻鴨共生</span>
+            </button>
+            <button type="button" class="thumb-item" data-lightbox="2">
+              <img src="../assets/paddy.jpg" alt="雪山山脈水源與秧苗">
+              <span>雪山水田</span>
+            </button>
+            <button type="button" class="thumb-item" data-lightbox="3">
+              <img src="../assets/cypress.jpg" alt="行健有機村落羽松步道">
+              <span>行健有機村</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass story-glass">
+          <span class="kicker">02 · LIVING PADDY</span>
+          <h2 class="st-title">吃有機食物，<br>就是保護生態環境。</h2>
+          <p>行健村是宜蘭第一個有機村，位在雪山山脈水源頭。三星鄉有機米產銷班第五班十餘位班員堅持古法耕作：放禾鴨入田除草除蟲，腳蹼攪土促進稻根呼吸，不施一滴農藥化肥。</p>
+          <div class="stat-row">
+            <div><strong>18 公頃</strong><span>有機驗證</span></div>
+            <div><strong>一年一作</strong><span>休耕養地</span></div>
+            <div><strong>第五班</strong><span>自產自銷</span></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="cta-btn" data-open-book="2">看全年農事曆</button>
+            <button type="button" class="cta-btn ghost" data-go="2">走進碾米館 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATION 03: RICE MILL & DIY MONOLITHS ========== -->
+  <section class="station" aria-label="無塵碾米館與體驗">
+    <div class="st-inner">
+      <div class="st-head">
+        <span class="kicker">03 · FACTORY TOUR &amp; EXPERIENCES</span>
+        <h2 class="st-title">走進無塵碾米館，把米香帶回家</h2>
+        <p>三種親近土地的方式：參觀自家碾米館、親子米食 DIY，或認養一畦專屬有機菜園。</p>
+      </div>
+
+      <div class="tri-glass">
+        <article class="glass monolith">
+          <div class="mono-pic" data-lightbox="1"><img src="../assets/ducks.jpg" alt="原鴨米稻鴨共生與親子體驗"></div>
+          <span class="mono-tag">親子體驗 · 範例價目</span>
+          <h3>手作有機米 DIY</h3>
+          <p>用自家現碾有機米親手揉捏、爆米香，把溫暖點心帶回家。</p>
+          <ul class="mono-list">
+            <li><span>古早味手作麻糬</span><b>$300 / 60分</b></li>
+            <li><span>田間爆米香體驗</span><b>$250 / 45分</b></li>
+            <li><span>親子飯糰 &amp; 米穀粉烘焙</span><b>$280–380</b></li>
+          </ul>
+          <div class="mono-actions">
+            <button type="button" class="btn-outline" data-open-book="4">詳細手冊</button>
+            <button type="button" class="btn-solid" data-diy="手作麻糬">預約 DIY</button>
+          </div>
+        </article>
+
+        <article class="glass monolith featured">
+          <div class="mono-pic" data-lightbox="4"><img src="../assets/mill-door.jpg" alt="原鴨有機米無塵碾米館入口"></div>
+          <span class="mono-tag">核心亮點 · 免費預約</span>
+          <h3>無塵碾米館導覽</h3>
+          <p>走進農場內的自家有機碾米館，親眼看見金黃稻穀經過篩選、脫殼、碾白到真空包裝的完整過程，產地自產自銷零中間商。</p>
+          <ul class="mono-list">
+            <li><span>導覽時長</span><b>約 40 分鐘</b></li>
+            <li><span>適合對象</span><b>親子・校外教學・團體</b></li>
+          </ul>
+          <div class="mono-actions">
+            <button type="button" class="btn-outline" data-lightbox="4">看場館實景</button>
+            <button type="button" class="btn-solid" data-diy="碾米館參觀">預約導覽</button>
+          </div>
+        </article>
+
+        <article class="glass monolith">
+          <div class="mono-pic" data-lightbox="5"><img src="../assets/garden.jpg" alt="原鴨生態菜園認養專區"></div>
+          <span class="mono-tag">假日農夫 · 實景認養</span>
+          <h3>原鴨生態菜園認養</h3>
+          <p>在行健有機村擁有一畦自己的有機田，從播種玉米到收成全程體驗。</p>
+          <ul class="mono-list">
+            <li><span>專屬面積</span><b>約 12 坪畦面</b></li>
+            <li><span>種子與租期</span><b>150 棵玉米 · 120 天</b></li>
+            <li><span>認養費用</span><b>NT$1,500–2,000</b></li>
+          </ul>
+          <div class="mono-actions">
+            <button type="button" class="btn-outline" data-open-book="5">認養說明</button>
+            <button type="button" class="btn-solid" data-diy="菜園認養">洽詢認養</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATION 04: ORGANIC RICE GALLERY ========== -->
+  <section class="station" aria-label="有機米展示廊">
+    <div class="st-inner">
+      <div class="glass shop-shell">
+        <div class="shop-top">
+          <div>
+            <span class="kicker">04 · ORGANIC RICE GALLERY</span>
+            <h2 class="st-title">產地新鮮直送，實品有機米</h2>
+          </div>
+          <div class="filters" role="group" aria-label="商品分類">
+            <button type="button" class="on" data-filter="all">全部 (8)</button>
+            <button type="button" data-filter="yuanya">原鴨長秈</button>
+            <button type="button" data-filter="yili">一粒生態 3kg</button>
+            <button type="button" data-filter="gift">伴手禮</button>
+          </div>
+        </div>
+
+        <div class="scroll-box">
+          <div class="shop-grid">
+            <article class="s-card" data-cat="yuanya">
+              <div class="s-pic"><img src="../assets/products/long-white.png" alt="原鴨有機長秈白米"></div>
+              <div class="s-body">
+                <span class="s-badge">健康低澱粉</span>
+                <h4>原鴨有機長秈白米</h4>
+                <p>粒粒分明清爽不黏，1kg / 2kg 可選。</p>
+                <div class="s-buy"><div class="s-price">NT$150 <s>$180</s> <small>/1kg</small></div><button type="button" class="s-btn" data-order="長秈白米1kg">選購</button></div>
+              </div>
+            </article>
+
+            <article class="s-card" data-cat="yuanya">
+              <div class="s-pic"><img src="../assets/products/long-brown.png" alt="原鴨有機長秈糙米"></div>
+              <div class="s-body">
+                <span class="s-badge">免浸泡</span>
+                <h4>原鴨有機長秈糙米</h4>
+                <p>軟 Q 不硬，免浸泡直接下鍋煮。</p>
+                <div class="s-buy"><div class="s-price">NT$150 <s>$180</s> <small>/1kg</small></div><button type="button" class="s-btn" data-order="長秈糙米1kg">選購</button></div>
+              </div>
+            </article>
+
+            <article class="s-card" data-cat="yuanya">
+              <div class="s-pic"><img src="../assets/products/black-rice.jpg" alt="原鴨有機黑糙米"></div>
+              <div class="s-body">
+                <span class="s-badge hot">新品上市</span>
+                <h4>原鴨有機黑糙米</h4>
+                <p>明星新品，適合與白米混煮添香。</p>
+                <div class="s-buy"><div class="s-price">NT$180 <s>$240</s> <small>/1kg</small></div><button type="button" class="s-btn" data-order="黑糙米1kg">選購</button></div>
+              </div>
+            </article>
+
+            <article class="s-card" data-cat="yili">
+              <div class="s-pic"><img src="../assets/products/penglai-white.jpg" alt="一粒生態蓬萊白米"></div>
+              <div class="s-body">
+                <span class="s-badge hot">人氣商品</span>
+                <h4>一粒生態蓬萊白米</h4>
+                <p>香甜 Q 軟，每天餐桌經典 3kg。</p>
+                <div class="s-buy"><div class="s-price">NT$300 <s>$420</s> <small>/3kg</small></div><button type="button" class="s-btn" data-order="蓬萊白米3kg">選購</button></div>
+              </div>
+            </article>
+
+            <article class="s-card" data-cat="yili">
+              <div class="s-pic"><img src="../assets/products/germ-rice.jpg" alt="一粒生態長秈胚芽米"></div>
+              <div class="s-body">
+                <span class="s-badge">養生首選</span>
+                <h4>一粒生態長秈胚芽米</h4>
+                <p>保留完整營養胚芽，好入口。</p>
+                <div class="s-buy"><div class="s-price">NT$300 <s>$420</s> <small>/3kg</small></div><button type="button" class="s-btn" data-order="長秈胚芽米3kg">選購</button></div>
+              </div>
+            </article>
+
+            <article class="s-card" data-cat="yili">
+              <div class="s-pic"><img src="../assets/products/yili-brown.jpg" alt="一粒生態長秈糙米"></div>
+              <div class="s-body">
+                <span class="s-badge hot">冠軍銷售</span>
+                <h4>一粒生態長秈糙米</h4>
+                <p>回購冠軍，3 公斤家庭號最划算。</p>
+                <div class="s-buy"><div class="s-price">NT$300 <s>$420</s> <small>/3kg</small></div><button type="button" class="s-btn" data-order="一粒生態長秈糙米3kg">選購</button></div>
+              </div>
+            </article>
+
+            <article class="s-card" data-cat="yili">
+              <div class="s-pic"><img src="../assets/products/tricolor-rice.jpg" alt="一粒生態三色米"></div>
+              <div class="s-body">
+                <span class="s-badge">限量預購</span>
+                <h4>一粒生態三色米</h4>
+                <p>多種有機米混搭，豐富口感層次。</p>
+                <div class="s-buy"><div class="s-price">NT$300 <s>$350</s> <small>/1.6kg</small></div><button type="button" class="s-btn" data-order="三色米1.6kg">選購</button></div>
+              </div>
+            </article>
+
+            <article class="s-card" data-cat="gift">
+              <div class="s-pic cover"><img src="../assets/products/gift-600g.jpg" alt="原鴨米伴手禮 600g"></div>
+              <div class="s-body">
+                <span class="s-badge">伴手禮</span>
+                <h4>原鴨米伴手禮 600g</h4>
+                <p>婚禮小物、迎賓禮、企業贈禮。</p>
+                <div class="s-buy"><div class="s-price">NT$100 <small>/600g</small></div><button type="button" class="s-btn" data-order="伴手禮600g">選購</button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="shop-foot">
+          <span>整箱免運：1kg 24包 · 2kg 10包 · 3kg 8包｜一般宅配 NT$150（貨到付款 +$30）</span>
+          <button type="button" class="pill-btn gold" data-open-book="3">看煮飯比例指南</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATION 05: DUSK VISIT & CONTACT ========== -->
+  <section class="station" aria-label="暮色行健村與聯絡">
+    <div class="st-inner">
+      <div class="dusk-grid">
+        <div class="glass dusk-card">
+          <div>
+            <span class="kicker">05 · SEE YOU IN SANXING</span>
+            <h2 class="st-title" style="margin-bottom:14px">太陽下山了，<br>帶一袋三星新米回家。</h2>
+            <div class="dusk-photo"><img src="../assets/mill.jpg" alt="原鴨有機米農場與碾米館外觀"></div>
+            <div class="info-list">
+              <div><b>農場地址</b>宜蘭縣三星鄉行健村行健二路二段 189 號 · <a style="color:var(--wheat-soft)" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%89%E6%98%9F%E9%84%89%E8%A1%8C%E5%81%A5%E4%BA%8C%E8%B7%AF%E4%BA%8C%E6%AE%B5189%E8%99%9F" target="_blank" rel="noopener">Google 地圖 →</a></div>
+              <div><b>訂購與預約專線</b><a href="tel:039891319">03-989-1319</a>（傳真 03-989-1526）</div>
+              <div><b>Email</b><a href="mailto:yuan-ya-rice@hotmail.com">yuan-ya-rice@hotmail.com</a></div>
+            </div>
+          </div>
+          <div class="social-row">
+            <a href="https://line.naver.jp/ti/p/~039891319" target="_blank" rel="noopener">LINE 官方</a>
+            <a href="https://www.facebook.com/1strice/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://yuan-ya-rice.myorganic.org.tw/" target="_blank" rel="noopener">有機電子商城</a>
+          </div>
+        </div>
+
+        <div class="glass dusk-card dusk-cta">
+          <div class="dusk-logo"><img src="../assets/logos/logo-yuanya-full.png" alt="原鴨米 YUAN-YA RICE"></div>
+          <p>參觀無塵碾米館、報名米食 DIY、認養有機菜園或團購整箱有機米，歡迎線上填寫或直接加入 LINE 聯繫。</p>
+          <div class="dusk-btns">
+            <button type="button" class="cta-btn" data-open-order="order">線上訂購有機米</button>
+            <button type="button" class="cta-btn ghost" data-open-order="diy">預約參訪／DIY 體驗</button>
+            <button type="button" class="cta-btn ghost" data-open-book="0">翻閱完整產地手冊</button>
+          </div>
+          <div class="copyright">© 2026 原鴨有機米 · 三星鄉有機米產銷班第五班</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== MODAL 1: 3D FLIPBOOK ========== -->
+<div class="modal-bg" id="bookModal" hidden>
+  <div class="bk-wrap" role="dialog" aria-modal="true" aria-label="原鴨有機米產地與體驗手冊">
+    <button type="button" class="bk-close" aria-label="關閉手冊">×</button>
+    <div class="bk-pages"></div>
+    <div class="bk-nav">
+      <button type="button" class="bk-prev" aria-label="上一頁">‹</button>
+      <span class="bk-num">1 / 7</span>
+      <button type="button" class="bk-next" aria-label="下一頁">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL 2: CINEMA LIGHTBOX ========== -->
+<div class="modal-bg" id="lightbox" hidden>
+  <div class="lb-box" role="dialog" aria-modal="true" aria-label="農場實景影音">
+    <button type="button" class="lb-close" aria-label="關閉">×</button>
+    <div class="lb-stage"></div>
+    <div class="lb-bar">
+      <div>
+        <div class="lb-title"></div>
+        <div class="lb-cap"></div>
+      </div>
+      <div class="lb-arrows">
+        <button type="button" class="lb-prev" aria-label="上一個">‹</button>
+        <button type="button" class="lb-next" aria-label="下一個">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL 3: ORDER & DIY BOOKING ========== -->
+<div class="modal-bg" id="orderModal" hidden>
+  <div class="om-box" role="dialog" aria-modal="true" aria-label="線上訂購與預約">
+    <button type="button" class="om-close" aria-label="關閉">×</button>
+    <div class="om-forms">
+      <h3 style="font-family:var(--serif);font-size:1.35rem">原鴨有機米 · 線上預約與訂購</h3>
+      <div class="om-tabs" role="tablist">
+        <button type="button" class="on" data-otab="order">訂購有機米</button>
+        <button type="button" data-otab="diy">預約參訪／DIY</button>
+      </div>
+
+      <form class="om-pane on" data-opane="order">
+        <div class="om-row2">
+          <div class="om-field"><label for="m-prod">商品</label>
+            <select id="m-prod">
+              <option value="長秈白米1kg" data-price="150" data-box="24">原鴨有機長秈白米 1kg · $150</option>
+              <option value="長秈白米2kg" data-price="300" data-box="10">原鴨有機長秈白米 2kg · $300</option>
+              <option value="長秈糙米1kg" data-price="150" data-box="24">原鴨有機長秈糙米 1kg · $150</option>
+              <option value="長秈糙米2kg" data-price="300" data-box="10">原鴨有機長秈糙米 2kg · $300</option>
+              <option value="黑糙米1kg" data-price="180" data-box="24">原鴨有機黑糙米 1kg · $180</option>
+              <option value="蓬萊白米3kg" data-price="300" data-box="8">一粒生態蓬萊白米 3kg · $300</option>
+              <option value="長秈胚芽米3kg" data-price="300" data-box="8">一粒生態長秈胚芽米 3kg · $300</option>
+              <option value="一粒生態長秈糙米3kg" data-price="300" data-box="8">一粒生態長秈糙米 3kg · $300</option>
+              <option value="三色米1.6kg" data-price="300" data-box="0">一粒生態三色米 1.6kg · $300</option>
+              <option value="伴手禮600g" data-price="100" data-box="0">原鴨米伴手禮 600g · $100</option>
+            </select>
+          </div>
+          <div class="om-field"><label for="m-qty">數量（包）</label><input id="m-qty" type="number" min="1" max="999" value="1" required></div>
+        </div>
+        <p class="om-hint" id="m-boxHint"></p>
+        <div class="om-field"><label>取貨與付款</label>
+          <div class="om-radios">
+            <label><input type="radio" name="mship" value="home" checked> 宅配（匯款）</label>
+            <label><input type="radio" name="mship" value="cod"> 貨到付款</label>
+            <label><input type="radio" name="mship" value="pickup"> 農場自取</label>
+          </div>
+        </div>
+        <div class="om-row2">
+          <div class="om-field"><label for="m-name">收件人</label><input id="m-name" required></div>
+          <div class="om-field"><label for="m-tel">手機</label><input id="m-tel" type="tel" required></div>
+        </div>
+        <div class="om-field" id="m-addrWrap"><label for="m-addr">收件地址</label><input id="m-addr" required></div>
+        <div class="om-total"><span id="m-shipNote">宅配運費 NT$150</span><b id="m-total">NT$300</b></div>
+        <button type="submit" class="om-submit">送出訂購單</button>
+      </form>
+
+      <form class="om-pane" data-opane="diy">
+        <div class="om-field"><label for="m-course">預約項目</label>
+          <select id="m-course">
+            <option>碾米館參觀</option><option>手作麻糬</option><option>爆米香體驗</option><option>親子飯糰便當</option><option>米穀粉烘焙</option><option>菜園認養</option><option>團體／校外教學</option>
+          </select>
+        </div>
+        <div class="om-row2">
+          <div class="om-field"><label for="m-date">希望日期</label><input id="m-date" type="date" required></div>
+          <div class="om-field"><label for="m-n">人數</label><input id="m-n" type="number" min="1" max="200" value="2" required></div>
+        </div>
+        <div class="om-row2">
+          <div class="om-field"><label for="m-dname">聯絡人</label><input id="m-dname" required></div>
+          <div class="om-field"><label for="m-dtel">手機</label><input id="m-dtel" type="tel" required></div>
+        </div>
+        <button type="submit" class="om-submit">送出預約申請</button>
+      </form>
+    </div>
+
+    <div class="om-thanks" hidden>
+      <h3>收到了！</h3>
+      <p>我們會盡快與你確認。急件請直接來電 <b>03-989-1319</b>。<br>（此為原型示範表單，正式上線可串接 LINE／Google 表單／商城）</p>
+    </div>
+  </div>
+</div>
+
+<script src="ambient.js" defer></script>
+<script src="book.js" defer></script>
+<script src="scene3d.js" defer></script>
+</body>
+</html>

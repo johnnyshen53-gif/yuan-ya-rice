@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f7f0e3"/>
+
+  <!-- Organic hand-carved vermilion seal -->
+  <g transform="translate(0, 12)">
+    <path d="M 218 84
+             C 340 79, 462 80, 582 85
+             C 608 87, 618 100, 620 126
+             C 625 248, 624 366, 619 476
+             C 617 504, 605 516, 578 518
+             C 458 523, 342 522, 222 517
+             C 194 515, 183 502, 181 474
+             C 176 355, 177 240, 182 124
+             C 184 98, 195 86, 218 84 Z"
+          fill="#b8422b"/>
+
+    <!-- Inner seal border -->
+    <path d="M 228 102
+             C 340 98, 460 99, 572 103
+             C 592 105, 600 114, 602 134
+             C 606 246, 605 358, 601 466
+             C 599 488, 590 497, 568 499
+             C 458 503, 344 502, 232 498
+             C 210 496, 201 486, 199 464
+             C 195 354, 196 244, 200 132
+             C 202 113, 210 104, 228 102 Z"
+          fill="none" stroke="#f7f0e3" stroke-width="5" opacity="0.88"/>
+
+    <!-- Calligram Duck: ancient seal-script 米 (tail) + 原 (body) + 鴨 (chest/neck/head) -->
+    <g transform="translate(-14, 4)" fill="none" stroke="#f7f0e3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+
+      <!-- [LEFT / TAIL] Ancient 「米」 forming the upturned duck tail feathers -->
+      <g>
+        <path d="M 234 248 Q 266 320, 294 394"/>
+        <path d="M 226 336 Q 266 322, 306 310"/>
+        <path d="M 228 282 Q 244 298, 254 312"/>
+        <path d="M 282 252 Q 278 278, 272 298"/>
+        <path d="M 238 372 Q 254 358, 264 342"/>
+        <path d="M 296 352 Q 284 342, 276 332"/>
+      </g>
+
+      <!-- [CENTER / BODY] Ancient 「原」 forming the arched back & plump duck torso -->
+      <g>
+        <!-- 厂 overarching cliff = smooth duck back -->
+        <path d="M 304 412 C 302 326, 316 268, 358 260 C 390 254, 420 254, 444 258"/>
+        <!-- 白 (inner upper oval of 原) -->
+        <path d="M 378 280 C 358 284, 342 300, 342 320 C 342 338, 358 348, 382 348 C 406 348, 420 336, 420 318 C 420 298, 402 284, 378 280 Z"/>
+        <path d="M 350 317 L 412 317"/>
+        <!-- 小 (spring water strokes of 原 = duck belly) -->
+        <path d="M 382 352 L 382 408"/>
+        <path d="M 354 368 Q 346 392, 336 406"/>
+        <path d="M 410 368 Q 418 390, 430 404"/>
+      </g>
+
+      <!-- [RIGHT / CHEST, NECK & HEAD] Ancient 「鴨」(甲 + 鳥) -->
+      <g>
+        <!-- 甲 (compact rounded chest/neck base) -->
+        <path d="M 446 284 C 446 266, 484 266, 484 284 L 484 330 C 484 346, 446 346, 446 330 Z"/>
+        <path d="M 448 307 L 482 307"/>
+        <path d="M 465 272 L 465 406"/>
+
+        <!-- 鳥 in small seal script (graceful duck head, bill, S-curved neck & plump breast) -->
+        <!-- back of head -> neck -> rounded lower breast -->
+        <path d="M 526 144 C 500 148, 488 170, 494 198 C 498 218, 512 232, 510 258 C 508 288, 494 316, 498 354 C 502 390, 526 408, 558 394 C 578 384, 588 358, 584 328 C 580 294, 562 274, 542 268"/>
+        <!-- crown -> duck bill curving out -> throat -> chest -->
+        <path d="M 526 144 C 550 144, 566 158, 566 178 C 566 186, 563 192, 560 196 C 574 198, 586 202, 596 204 C 602 206, 600 216, 588 218 C 574 220, 560 218, 550 220 C 542 232, 542 248, 548 264"/>
+        <!-- eye dot -->
+        <circle cx="534" cy="180" r="7" fill="#f7f0e3" stroke="none"/>
+        <!-- seal-script 鳥 inner breast/feather strokes -->
+        <path d="M 514 294 Q 538 296, 556 306 C 562 326, 556 350, 538 364"/>
+        <path d="M 508 334 Q 528 338, 542 332"/>
+      </g>
+
+      <!-- Flowing water ripples uniting the three ancient characters -->
+      <path d="M 232 436 Q 320 416, 412 436 T 590 436" stroke-width="11"/>
+      <path d="M 290 464 Q 354 452, 420 464 T 540 464" stroke-width="8" opacity="0.88"/>
+    </g>
+  </g>
+
+  <!-- Brand title underneath -->
+  <text x="400" y="626" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU',serif" font-weight="900" font-size="74" letter-spacing="22" fill="#4a3424">原鴨米</text>
+  <text x="400" y="676" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700" font-size="22" letter-spacing="8" fill="#7a5f49">YUAN-YA RICE</text>
+</svg>
